@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绿老头 · 情绪头像动作台</title>
+<style>
+  :root{
+    --bg:#f8fbf4; --matcha:#dcf1dd; --matcha-soft:#eaf6ec;
+    --matcha-dark:#5b8c5a; --matcha-darker:#3d6b3c;
+    --yellow:#fffbe8; --accent:#7CB388; --accent-light:#a8d4b2;
+    --text:#2d3a24; --text-light:#6b7c5f; --text-lighter:#9aab91;
+    --line:#d4e5d6; --card:#ffffff; --r-md:14px; --r-lg:20px;
+    --shadow:0 2px 12px rgba(93,140,90,.08); --shadow-hover:0 6px 24px rgba(93,140,90,.16);
+    --emotion-warm:#e8a87c; --emotion-play:#c97dbb; --emotion-think:#7b9cc8;
+    --emotion-love:#ef8fa0; --emotion-zen:#9bbf9b; --emotion-fire:#e07050;
+    --emotion-crush:#f0a0c0; --emotion-joy:#f0c040; --emotion-focus:#5b8c5a;
+    --emotion-wow:#a855f7; --emotion-glad:#6bb6d6; --emotion-calm:#4a7ab5;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{background:var(--bg);font-family:-apple-system,'PingFang SC','Noto Sans SC','Helvetica Neue',sans-serif;color:var(--text);min-height:100vh;-webkit-font-smoothing:antialiased;}
+
+  /* ===== Header ===== */
+  .header{background:linear-gradient(135deg,#dcf1dd 0%,#c8e6b8 30%,#eaf6ec 100%);padding:48px 24px 40px;text-align:center;position:relative;overflow:hidden;}
+  .header::before{content:'';position:absolute;top:-40%;left:-10%;width:280px;height:280px;background:radial-gradient(circle,rgba(124,179,136,.18) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+  .header::after{content:'';position:absolute;bottom:-30%;right:-5%;width:200px;height:200px;background:radial-gradient(circle,rgba(168,212,178,.15) 0%,transparent 70%);border-radius:50%;pointer-events:none;}
+  .header-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.7);backdrop-filter:blur(8px);padding:6px 16px;border-radius:20px;font-size:12px;font-weight:600;color:var(--matcha-dark);border:1px solid rgba(124,179,136,.25);margin-bottom:16px;}
+  .header h1{font-size:28px;font-weight:800;color:var(--matcha-darker);letter-spacing:-.5px;margin-bottom:8px;}
+  .header h1 span{color:var(--accent);}
+  .header p{font-size:14px;color:var(--text-light);max-width:480px;margin:0 auto;line-height:1.6;}
+  .ref-preview{width:100px;height:100px;border-radius:24px;object-fit:cover;border:3px solid rgba(255,255,255,.8);box-shadow:0 4px 20px rgba(93,140,90,.15);margin-top:16px;}
+
+  /* ===== Section Title ===== */
+  .section{max-width:1100px;margin:0 auto;padding:32px 20px;}
+  .section-title{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+  .section-num{width:32px;height:32px;border-radius:10px;background:var(--matcha-dark);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .section-title h2{font-size:20px;font-weight:700;color:var(--text);}
+  .section-title p{font-size:13px;color:var(--text-light);margin-left:auto;}
+
+  /* ===== Avatar Grid (Action Stage) ===== */
+  .stage{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:28px 24px;border:1px solid var(--line);}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;}
+
+  /* ===== Avatar Card ===== */
+  .card{background:var(--bg);border-radius:var(--r-md);border:1.5px solid var(--line);overflow:hidden;cursor:pointer;transition:all .28s cubic-bezier(.4,0,.2,1);position:relative;}
+  .card:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover);border-color:var(--accent-light);}
+  .card.selected{border-color:var(--matcha-dark);box-shadow:0 0 0 3px rgba(93,140,90,.15),var(--shadow-hover);}
+  .card-img-wrap{aspect-ratio:1;overflow:hidden;position:relative;background:linear-gradient(180deg,#f0f7ee 0%,#eaf6ec 100%);display:flex;align-items:center;justify-content:center;padding:12px;}
+  .card-img{width:85%;height:85%;object-fit:contain;transition:transform .35s cubic-bezier(.4,0,.2,1);filter:drop-shadow(0 2px 8px rgba(93,140,90,.1));}
+  .card:hover .card-img{transform:scale(1.06);}
+  .card.selected .card-img{transform:scale(1.04);}
+  .card-overlay{position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.9);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;font-size:13px;}
+  .card:hover .card-overlay,.card.selected .card-overlay{opacity:1;}
+  .card.selected .card-overlay{background:var(--matcha-dark);color:#fff;}
+  .emotion-bar{height:3px;width:100%;}
+  .card-body{padding:14px 16px 16px;}
+  .card-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+  .card-emoji{font-size:18px;flex-shrink:0;}
+  .card-desc{font-size:12px;color:var(--text-light);line-height:1.55;}
+  .card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;}
+  .tag{padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500;background:var(--matcha-soft);color:var(--matcha-dark);}
+
+  /* ===== Preview Panel ===== */
+  .preview-panel{margin-top:32px;background:linear-gradient(135deg,var(--matcha) 0%,var(--yellow) 100%);border-radius:var(--r-lg);padding:32px;text-align:center;border:1px solid var(--line);position:relative;overflow:hidden;}
+  .preview-panel::before{content:'';position:absolute;top:-20%;right:-10%;width:160px;height:160px;background:radial-gradient(circle,rgba(255,255,255,.4) 0%,transparent 70%);border-radius:50%;}
+  .preview-label{font-size:12px;font-weight:600;color:var(--text-light);margin-bottom:12px;text-transform:uppercase;letter-spacing:1px;}
+  .preview-avatar-wrap{width:140px;height:140px;margin:0 auto 16px;border-radius:28px;overflow:hidden;background:rgba(255,255,255,.7);border:3px solid rgba(255,255,255,.9);box-shadow:0 4px 20px rgba(93,140,90,.15);display:flex;align-items:center;justify-content:center;padding:8px;}
+  .preview-avatar{width:100%;height:100%;object-fit:contain;}
+  .preview-name{font-size:22px;font-weight:800;color:var(--matcha-darker);}
+  .preview-desc{font-size:14px;color:var(--text-light);margin-top:4px;}
+
+  /* ===== Footer ===== */
+  .footer{text-align:center;padding:32px 20px;color:var(--text-lighter);font-size:12px;}
+  .footer span{color:var(--accent);}
+
+  /* ===== Responsive ===== */
+  @media(max-width:640px){
+    .header{padding:36px 18px 32px;}
+    .header h1{font-size:23px;}
+    .grid{grid-template-columns:repeat(2,1fr);gap:12px;}
+    .stage{padding:18px 14px;}
+    .section{padding:24px 14px;}
+    .card-body{padding:10px 12px 12px;}
+    .card-name{font-size:13px;}
+    .card-desc{font-size:11px;}
+    .preview-avatar-wrap{width:110px;height:110px;border-radius:22px;}
+    .preview-name{font-size:18px;}
+  }
+
+  /* ===== Animations ===== */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  .card{animation:fadeUp .4s ease backwards;}
+  .card:nth-child(1){animation-delay:.03s;} .card:nth-child(2){animation-delay:.06s;}
+  .card:nth-child(3){animation-delay:.09s;} .card:nth-child(4){animation-delay:.12s;}
+  .card:nth-child(5){animation-delay:.15s;} .card:nth-child(6){animation-delay:.18s;}
+  .card:nth-child(7){animation-delay:.21s;} .card:nth-child(8){animation-delay:.24s;}
+  .card:nth-child(9){animation-delay:.27s;} .card:nth-child(10){animation-delay:.30s;}
+  .card:nth-child(11){animation-delay:.33s;} .card:nth-child(12){animation-delay:.36s;}
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<div class="header">
+  <div class="header-badge">🟢 Green Old Man IP</div>
+  <h1>绿老头 · <span>情绪头像</span> 动作台</h1>
+  <p>12 款独立情绪造型，统一抹茶绿针织毛衣 + 圆脸 + 银白发 + 黑圆框眼镜<br>点击任意头像预览效果，风格一致、视觉协调</p>
+  <img class="ref-preview" src="green-old-man-ref.png" alt="参考图" onerror="this.style.display='none'">
+</div>
+
+<!-- ===== Step 1: Avatar Grid ===== -->
+<div class="section">
+  <div class="section-title">
+    <div class="section-num">①</div>
+    <h2>十二情绪头像</h2>
+    <p>共 12 款</p>
+  </div>
+  <div class="stage">
+    <div class="grid" id="avatarGrid"></div>
+  </div>
+</div>
+
+<!-- ===== Step 2: Preview ===== -->
+<div class="section">
+  <div class="section-title">
+    <div class="section-num">②</div>
+    <h2>选中预览</h2>
+  </div>
+  <div class="preview-panel" id="previewPanel">
+    <div class="preview-label">当前选中</div>
+    <div class="preview-avatar-wrap">
+      <img class="preview-avatar" id="previewImg" src="" alt="预览">
+    </div>
+    <div class="preview-name" id="previewName">😊 经典微笑</div>
+    <div class="preview-desc" id="previewDesc">温暖亲和的标志性微笑，适合日常默认头像</div>
+  </div>
+</div>
+
+<div class="footer">🟢 绿老头 IP 形象系统 · <span>保持服装外观一致</span> · 仅通过情绪差异化表达</div>
+
+<script>
+  const AVATARS = [
+    {id:'smile', file:'gom_avatar_05_smile.png', emoji:'😊', name:'经典微笑', color:'var(--emotion-warm)',
+     desc:'温暖亲和的标志性微笑，眯眼弯嘴，脸颊微红。适合日常默认头像、欢迎页、通用场景。',
+     tags:['默认推荐','日常','亲和力']},
+    {id:'wink', file:'gom_avatar_06_wink.png', emoji:'😉', name:'眨眼俏皮', color:'var(--emotion-play)',
+     desc:'单眼眨动+歪嘴坏笑+挑眉，俏皮感拉满。适合互动反馈、彩蛋提示、趣味通知。',
+     tags:['互动','趣味','活泼']},
+    {id:'think', file:'gom_avatar_07_think.png', emoji:'🤔', name:'托腮思考', color:'var(--emotion-think)',
+     desc:'眼神上飘+手托下巴+眉间微蹙，若有所思。适合 AI 思考中加载态、知识问答模块。',
+     tags:['思考中','AI对话','学习']},
+    {id:'love', file:'gom_avatar_08_love.png', emoji:'💚', name:'比心互动', color:'var(--emotion-love)',
+     desc:'双手胸前比心+甜笑+粉色红晕+爱心环绕。适合点赞确认、收藏成功、社交互动提示。',
+     tags:['爱心','社交','点赞']},
+    {id:'meditate', file:'gom_avatar_12_meditate.png', emoji:'🧘', name:'冥想打坐', color:'var(--emotion-zen)',
+     desc:'闭目半睁+盘腿+头顶禅意光圈，宁静致远。适合冥想/专注模式、放松引导、静心功能入口。',
+     tags:['宁静','专注','禅意']},
+    {id:'effort', file:'gom_avatar_13_effort.png', emoji:'💪', name:'努力加油', color:'var(--emotion-fire)',
+     desc:'握拳振臂+咬唇奋斗+额角汗珠，热血满满。适合目标追踪激励、打卡完成、努力值展示。',
+     tags:['激励','奋斗','打卡']},
+    {id:'crush', file:'gom_avatar_11_amazed.png', emoji:'😍', name:'喜欢心动', color:'var(--emotion-crush)',
+     desc:'心形瞳孔💗+梦幻微笑+满脸红晕+爱心飘浮。适合收藏夹、喜欢列表、心动推荐。',
+     tags:['心动','收藏','推荐']},
+    {id:'laugh', file:'gom_avatar_10_laugh.png', emoji:'😂', name:'开怀大笑', color:'var(--emotion-joy)',
+     desc:'闭眼大笑弧+张嘴拍手+大笑纹+飞沫四溅，毫无保留的快乐。适合幽默内容、搞笑反馈、欢乐时刻。',
+     tags:['欢乐','幽默','庆祝']},
+    {id:'study', file:'gom_avatar_14_study.png', emoji:'📚', name:'专注学习', color:'var(--emotion-focus)',
+     desc:'眯眼聚焦+抿嘴+手持书本+思考气泡，全神贯注。适合学习模块、阅读状态、知识卡片封面。',
+     tags:['学习','阅读','专注']},
+    {id:'amazed', file:'gom_avatar_09_content.png', emoji:'✨', name:'惊叹惊喜', color:'var(--emotion-wow)',
+     desc:'瞳孔放大+虚线张嘴+金色星星飞溅+放射线，难以置信的惊喜。适合新功能发现、成就解锁、惊喜盒子。',
+     tags:['惊喜','发现','成就']},
+    {id:'glad', file:'gom_avatar_03_heart.png', emoji:'😌', name:'欣慰满足', color:'var(--emotion-glad)',
+     desc:'闭眼含笑+鱼尾纹+抚胸手势+暖光笼罩，发自内心的满足。适合任务完成、进度里程碑、感恩致谢。',
+     tags:['满足','感恩','完成']},
+    {id:'calm', file:'gom_avatar_15_calm.png', emoji:'🍃', name:'从容淡定', color:'var(--emotion-calm)',
+     desc:'半眯眼浅笑+松弛 eyelids+微风拂发，内心平静智慧流露。适合个人中心首页、设置页、冷静期提示。',
+     tags:['平静','智慧','默认']}
+  ];
+
+  let selectedId = 'smile';
+
+  function renderGrid(){
+    const grid = document.getElementById('avatarGrid');
+    grid.innerHTML = AVATARS.map(a => `
+      <div class="card${a.id===selectedId?' selected':''}" data-id="${a.id}" onclick="selectAvatar('${a.id}')">
+        <div class="card-img-wrap">
+          <img class="card-img" src="${a.file}" alt="${a.name}" loading="lazy"
+               onerror="this.parentElement.innerHTML='<div style=\'font-size:40px\'>${a.emoji}</div>'">
+          <div class="card-overlay">✓</div>
+        </div>
+        <div class="emotion-bar" style="background:${a.color}"></div>
+        <div class="card-body">
+          <div class="card-name"><span class="card-emoji">${a.emoji}</span>${a.name}</div>
+          <div class="card-desc">${a.desc}</div>
+          <div class="card-tags">${a.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  function selectAvatar(id){
+    selectedId = id;
+    const a = AVATARS.find(x=>x.id===id);
+    if(!a) return;
+
+    // Update cards
+    document.querySelectorAll('.card').forEach(c=>{
+      c.classList.toggle('selected', c.dataset.id===id);
+    });
+
+    // Update preview
+    document.getElementById('previewImg').src = a.file;
+    document.getElementById('previewName').textContent = a.emoji+' '+a.name;
+    document.getElementById('previewDesc').textContent = a.desc.split('。')[0]+'。';
+  }
+
+  // Init
+  renderGrid();
+  selectAvatar(selectedId);
+</script>
+</body>
+</html>

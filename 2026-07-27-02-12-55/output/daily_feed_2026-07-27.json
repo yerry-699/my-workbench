@@ -1,0 +1,240 @@
+{
+  "exportedAt": "2026-07-27",
+  "source": "daily-push（RSS / 官方API / 授权数据源；绝不裸爬 HTML）",
+  "items": [
+    {
+      "category": "ai",
+      "title": "Activist charged with felony after giving border agent \"duress code\" that wiped his phone",
+      "content": "The government says destroying his own data during an airport interrogation was illegal.",
+      "tagList": [
+        "AI"
+      ],
+      "source": "feeds.arstechnica.com",
+      "sourceUrl": "https://arstechnica.com/gadgets/2026/07/activist-charged-with-felony-after-giving-border-agent-duress-code-that-wiped-his-phone/",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "ai",
+      "title": "Framework Laptop 13 Pro review: Much better battery, much worse price",
+      "content": "Framework's latest modular laptop trades one set of problems for another.",
+      "tagList": [
+        "AI"
+      ],
+      "source": "feeds.arstechnica.com",
+      "sourceUrl": "https://arstechnica.com/gadgets/2026/07/framework-laptop-13-pro-review-much-better-battery-much-worse-price/",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "ai",
+      "title": "What public health professionals can learn from anti-vaccine storytelling",
+      "content": "Sometimes, compelling stories beat medical evidence.",
+      "tagList": [
+        "AI"
+      ],
+      "source": "feeds.arstechnica.com",
+      "sourceUrl": "https://arstechnica.com/health/2026/07/how-emotionally-powerful-stories-fuel-vaccine-skepticism/",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "ai",
+      "title": "Artist sues AI meme generator for selling deeply personal comic as ad template",
+      "content": "Meme generator may have screwed up by using templates in outputs, expert says.",
+      "tagList": [
+        "AI"
+      ],
+      "source": "feeds.arstechnica.com",
+      "sourceUrl": "https://arstechnica.com/tech-policy/2026/07/artist-sues-ai-meme-generator-for-selling-deeply-personal-comic-as-ad-template/",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "ai",
+      "title": "First teaser for Apple TV's Neuromancer debuts at SDCC",
+      "content": "Plus Mike Flanagan's Carrie teaser, trailers for Dark Matter S2 and Matchbox the Movie , and Marvel news.",
+      "tagList": [
+        "AI"
+      ],
+      "source": "feeds.arstechnica.com",
+      "sourceUrl": "https://arstechnica.com/culture/2026/07/first-teaser-for-apple-tvs-neuromancer-debuts-at-sdcc/",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "video",
+      "title": "评论区埋钩子引导互动",
+      "content": "结尾抛一个二选一的问题，或「你遇到过吗」，把完播转成评论。",
+      "topic": "互动设计",
+      "tagList": [
+        "爆款视频",
+        "互动"
+      ],
+      "source": "视频灵感",
+      "sourceUrl": "",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "video",
+      "title": "封面三要素：大字 + 人脸 + 反差",
+      "content": "封面决定点击。一句话利益点 + 真实表情 + 预期反差，CTR 更高。",
+      "topic": "封面",
+      "tagList": [
+        "爆款视频",
+        "封面"
+      ],
+      "source": "视频灵感",
+      "sourceUrl": "",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "video",
+      "title": "系列化让粉丝追更",
+      "content": "把大主题拆成连续小集，置顶引导关注，沉淀固定读者。",
+      "topic": "栏目化",
+      "tagList": [
+        "爆款视频",
+        "栏目"
+      ],
+      "source": "视频灵感",
+      "sourceUrl": "",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "versatile",
+      "meaning": "多才多艺的；多用途的",
+      "scene": "雅思口语",
+      "tagList": [
+        "单词",
+        "英语"
+      ],
+      "source": "每日单词",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "resilient",
+      "meaning": "有韧性的；能从挫折中恢复的",
+      "scene": "雅思写作",
+      "tagList": [
+        "单词",
+        "英语"
+      ],
+      "source": "每日单词",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "nuance",
+      "meaning": "细微差别；言外之意",
+      "scene": "口语·精准表达",
+      "tagList": [
+        "单词",
+        "英语"
+      ],
+      "source": "每日单词",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "procrastinate",
+      "meaning": "拖延",
+      "scene": "自我管理",
+      "tagList": [
+        "单词",
+        "英语"
+      ],
+      "source": "每日单词",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "empathize",
+      "meaning": "共情；设身处地理解",
+      "scene": "高情商沟通",
+      "tagList": [
+        "单词",
+        "英语"
+      ],
+      "source": "每日单词",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "phrase",
+      "en": "In my view, the key is…",
+      "zh": "在我看来，关键在于……",
+      "scene": "雅思·观点",
+      "tagList": [
+        "雅思",
+        "英语"
+      ],
+      "source": "每日句子",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "phrase",
+      "en": "Could you walk me through that?",
+      "zh": "你能带我过一遍那个过程吗？",
+      "scene": "口语·高情商提问",
+      "tagList": [
+        "高情商",
+        "英语"
+      ],
+      "source": "每日句子",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "phrase",
+      "en": "I see where you’re coming from.",
+      "zh": "我明白你的出发点了。",
+      "scene": "高情商·共情",
+      "tagList": [
+        "高情商",
+        "英语"
+      ],
+      "source": "每日句子",
+      "capturedAt": "2026-07-27"
+    },
+    {
+      "category": "english",
+      "enType": "phrase",
+      "en": "To put it another way, …",
+      "zh": "换句话说，……",
+      "scene": "雅思·换述",
+      "tagList": [
+        "雅思",
+        "英语"
+      ],
+      "source": "每日句子",
+      "capturedAt": "2026-07-27"
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "今日为你推荐",
+      "reason": "结合你关注的 AI 与英语学习，今天优先这些方向",
+      "items": [
+        {
+          "title": "Activist charged with felony after giving border agent \"duress code\" that wiped his phone",
+          "sourceUrl": "https://arstechnica.com/gadgets/2026/07/activist-charged-with-felony-after-giving-border-agent-duress-code-that-wiped-his-phone/",
+          "why": "AI 知识延续"
+        },
+        {
+          "title": "评论区埋钩子引导互动",
+          "sourceUrl": "",
+          "why": "爆款视频延续"
+        },
+        {
+          "title": "背熟单词：versatile",
+          "sourceUrl": "",
+          "why": "英语提升"
+        }
+      ]
+    }
+  ]
+}

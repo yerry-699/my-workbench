@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绿老头 · 同装十二姿态情绪方案</title>
+<style>
+  :root {
+    --mg: #7CB388; --mg-light: #E8F2EA; --mg-mid: #A8D5B2; --mg-dark: #4A7C59;
+    --mg-text: #2D5A3D; --cream: #FDFBF7; --warm: #F5EDE0; --charcoal: #333;
+    --muted: #777; --coral: #E8A598; --gold: #D4B896; --blue: #9BB8D0;
+    --radius: 16px; --radius-sm: 10px; --shadow: 0 2px 12px rgba(74,124,89,0.08);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif; background:var(--cream); color:var(--charcoal); line-height:1.7; }
+  .hero { background:linear-gradient(135deg,var(--mg-light) 0%,#fff 50%,var(--warm) 100%); padding:56px 24px 44px; text-align:center; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:260px; height:260px; border-radius:50%; background:rgba(124,179,136,0.1); }
+  .hero-badge { display:inline-block; background:var(--mg); color:#fff; padding:6px 18px; border-radius:20px; font-size:13px; font-weight:500; margin-bottom:14px; letter-spacing:1px; }
+  .hero h1 { font-size:clamp(26px,5vw,40px); font-weight:700; color:var(--mg-dark); margin-bottom:10px; letter-spacing:2px; }
+  .hero p { font-size:15px; color:var(--muted); max-width:640px; margin:0 auto; }
+  .lock-bar { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:22px; position:relative; z-index:1; }
+  .lock-chip { background:#fff; border:1.5px solid var(--mg); color:var(--mg-dark); font-size:13px; padding:6px 16px; border-radius:18px; font-weight:500; box-shadow:var(--shadow); }
+  .section { max-width:1100px; margin:0 auto; padding:44px 24px; }
+  .section-title { font-size:22px; font-weight:700; color:var(--mg-dark); margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+  .section-title::before { content:''; width:5px; height:26px; background:var(--mg); border-radius:3px; }
+  .section-desc { color:var(--muted); margin-bottom:30px; font-size:15px; }
+  .char-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:28px; }
+  .char-card { background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border:1px solid rgba(124,179,136,0.12); transition:all .25s; }
+  .char-card:hover { box-shadow:0 6px 24px rgba(74,124,89,0.14); transform:translateY(-4px); }
+  .char-visual { height:210px; display:flex; align-items:center; justify-content:center; position:relative; }
+  .char-visual .num { position:absolute; top:12px; left:12px; width:32px; height:32px; border-radius:50%; background:var(--mg); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .mood { position:absolute; top:14px; right:14px; font-size:11px; padding:4px 12px; border-radius:14px; background:rgba(255,255,255,0.85); color:var(--mg-dark); font-weight:600; }
+  .char-body { padding:20px; }
+  .char-body h3 { font-size:17px; color:var(--mg-dark); margin-bottom:6px; }
+  .char-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .tag { font-size:11px; padding:3px 10px; border-radius:12px; background:var(--mg-light); color:var(--mg-text); font-weight:500; }
+  .tag.coral { background:#FDF0ED; color:#C4705D; }
+  .tag.blue { background:#EEF3F8; color:#5A82A0; }
+  .tag.gold { background:#FBF6ED; color:#A68B5D; }
+  .tag.purple { background:#F3EEF8; color:#7B5FA0; }
+  .char-body p { font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:10px; }
+  .char-specs { background:var(--cream); border-radius:var(--radius-sm); padding:14px; margin-top:10px; }
+  .spec-row { display:flex; justify-content:space-between; gap:12px; font-size:12px; padding:4px 0; border-bottom:1px dashed rgba(124,179,136,0.15); }
+  .spec-row:last-child { border:none; }
+  .spec-label { color:var(--muted); white-space:nowrap; }
+  .spec-val { color:var(--mg-dark); font-weight:500; text-align:right; }
+  .scenes { margin-top:12px; }
+  .scene-pill { display:inline-block; font-size:11px; padding:4px 12px; border-radius:14px; background:rgba(124,179,136,0.08); color:var(--mg-text); margin:2px 4px 2px 0; }
+  .avatar-svg { width:150px; height:150px; }
+  .bg1{background:linear-gradient(135deg,#F0F8F0,#DCEEDC);} .bg2{background:linear-gradient(135deg,#F5F2EC,#EBE3D5);}
+  .bg3{background:linear-gradient(135deg,#FFF7EC,#F8E8CE);} .bg4{background:linear-gradient(135deg,#EEF2F5,#DDE4EA);}
+  .bg5{background:linear-gradient(135deg,#EDF0F4,#D9DFE8);} .bg6{background:linear-gradient(135deg,#F8F2EE,#EFE2D8);}
+  .bg7{background:linear-gradient(135deg,#F2F9F2,#DFF0E4);} .bg8{background:linear-gradient(135deg,#F4F2EE,#E8E4DC);}
+  .bg9{background:linear-gradient(135deg,#FDF4EE,#F6E4D6);} .bg10{background:linear-gradient(135deg,#EFF7F0,#DBEDDF);}
+  .bg11{background:linear-gradient(135deg,#F7F4EE,#EEE8DA);} .bg12{background:linear-gradient(135deg,#FDF1F2,#F6DEE2);}
+  .matrix-table { width:100%; border-collapse:collapse; margin-top:16px; font-size:13px; }
+  .matrix-table th { background:var(--mg-light); color:var(--mg-dark); padding:11px 14px; text-align:left; font-weight:600; border-bottom:2px solid var(--mg); }
+  .matrix-table td { padding:10px 14px; border-bottom:1px solid rgba(124,179,136,0.12); vertical-align:top; }
+  .matrix-table tr:hover td { background:rgba(124,179,136,0.04); }
+  .footer { text-align:center; padding:36px 24px; color:var(--muted); font-size:13px; border-top:1px solid rgba(124,179,136,0.12); margin-top:36px; }
+  @media(max-width:640px){ .char-grid{grid-template-columns:1fr;} .section{padding:32px 16px;} }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">POSE &amp; EMOTION VARIATION SYSTEM</div>
+  <h1>绿老头 · 同装十二态</h1>
+  <p>服装元素完全锁定 —— 仅通过身体姿态、手势动作与情绪氛围的三轴变化，演绎十二种截然不同的角色状态。一套毛衣，十二种人生表情。</p>
+  <div class="lock-bar">
+    <span class="lock-chip">🔒 抹茶绿针织毛衣 #7CB388</span>
+    <span class="lock-chip">🔒 深绿休闲裤 #4A7C59</span>
+    <span class="lock-chip">🔒 黑圆框眼镜 + 银白卷发</span>
+  </div>
+</div>
+
+<div class="section">
+  <h2 class="section-title">差异化设计原则</h2>
+  <p class="section-desc">十二态在三个维度上互不重复：<b>身体姿态</b>（站/坐/蹲/躺/鞠躬/踮脚/侧身/后仰共 8 类基础体位）、<b>手势动作</b>（叉腰/托腮/扶腹/抱臂/抱膝/抚胸/搭凉棚/背手/摊手/竖拇指/撑头/合十，12 种手势零重复）、<b>情绪氛围</b>（正面 5 种 + 中性 4 种 + 负面 3 种，覆盖完整情绪光谱）。</p>
+
+  <div class="char-grid">
+
+    <!-- ============ #01 叉腰远望 · 自信 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg1">
+        <span class="num">01</span><span class="mood">自信</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <path d="M34 62 Q60 54 86 62 L90 100 Q60 110 30 100Z" fill="#7CB388"/>
+          <line x1="36" y1="74" x2="84" y2="74" stroke="#6BA077" stroke-width="0.6" opacity="0.5"/>
+          <line x1="35" y1="84" x2="85" y2="84" stroke="#6BA077" stroke-width="0.6" opacity="0.5"/>
+          <path d="M42 100 L40 114" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M78 100 L80 114" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="39" cy="117" rx="7" ry="4" fill="#3D6A4A"/><ellipse cx="81" cy="117" rx="7" ry="4" fill="#3D6A4A"/>
+          <path d="M34 66 Q22 74 32 84" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M86 66 Q98 74 88 84" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <g transform="rotate(-5 60 40)">
+            <circle cx="60" cy="40" r="24" fill="#F5D5B8"/>
+            <path d="M36 32 Q34 18 52 15 Q60 13 68 15 Q86 18 84 32 Q88 38 84 44 Q80 30 60 28 Q40 30 36 44 Q32 38 36 32Z" fill="#E8E4E0"/>
+            <ellipse cx="35" cy="44" rx="5.5" ry="7" fill="#E8C4A8"/><ellipse cx="85" cy="44" rx="5.5" ry="7" fill="#E8C4A8"/>
+            <rect x="41" y="38" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="64" y="38" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="56" y1="44" x2="64" y2="44" stroke="#2C2C2C" stroke-width="2"/>
+            <circle cx="48.5" cy="44" r="2.5" fill="#2C2C2C"/><circle cx="71.5" cy="44" r="2.5" fill="#2C2C2C"/>
+            <circle cx="49.3" cy="43.2" r="1" fill="#fff"/><circle cx="72.3" cy="43.2" r="1" fill="#fff"/>
+            <ellipse cx="60" cy="49" rx="2.5" ry="2" fill="#E8B090"/>
+            <path d="M53 55 Q60 60 67 55" stroke="#C49078" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M42 35 Q48 33 54 36" stroke="#D0CCC8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M66 36 Q72 33 78 35" stroke="#D0CCC8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M96 22 L98 27 L103 27 L99 30 L101 35 L96 32 L91 35 L93 30 L89 27 L94 27Z" fill="#D4B896" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>叉腰远望 · 意气风发</h3>
+        <div class="char-tags"><span class="tag">直立站姿</span><span class="tag gold">双手叉腰</span><span class="tag">自信</span></div>
+        <p>双脚与肩同宽稳稳站立，双手叉在腰间、手肘向外撑开，下巴微微抬起 5°，目光越过镜框投向远方。整个身体呈现开放的「权力姿态」，散发舍我其谁的笃定气场。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">直立挺拔，重心居中，双脚开立</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">双手叉腰，肘部外展呈三角形</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">微抬 5°，视线远眺前上方</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">嘴角上扬弧度饱满，眉毛舒展上挑，眼神明亮坚定</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">头侧一颗金色星光点缀，晨光背景</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">目标达成页</span><span class="scene-pill">励志海报</span><span class="scene-pill">团队激励</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #02 托腮凝思 · 沉思 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg2">
+        <span class="num">02</span><span class="mood">沉思</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <rect x="18" y="88" width="84" height="8" rx="3" fill="#D4B896"/>
+          <rect x="24" y="96" width="6" height="18" fill="#C4A886"/><rect x="90" y="96" width="6" height="18" fill="#C4A886"/>
+          <path d="M36 62 Q60 54 84 62 L86 90 L34 90Z" fill="#7CB388"/>
+          <line x1="38" y1="72" x2="82" y2="72" stroke="#6BA077" stroke-width="0.6" opacity="0.5"/>
+          <path d="M82 66 Q92 70 90 52" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <circle cx="89" cy="49" r="5.5" fill="#F5D5B8"/>
+          <path d="M38 66 Q32 76 40 86" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <g transform="rotate(8 62 40)">
+            <circle cx="62" cy="40" r="24" fill="#F5D5B8"/>
+            <path d="M38 32 Q36 18 54 15 Q62 13 70 15 Q88 18 86 32 Q90 38 86 44 Q82 30 62 28 Q42 30 38 44 Q34 38 38 32Z" fill="#E8E4E0"/>
+            <ellipse cx="37" cy="44" rx="5.5" ry="7" fill="#E8C4A8"/><ellipse cx="87" cy="44" rx="5.5" ry="7" fill="#E8C4A8"/>
+            <rect x="43" y="38" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="66" y="38" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="58" y1="44" x2="66" y2="44" stroke="#2C2C2C" stroke-width="2"/>
+            <circle cx="50" cy="42.5" r="2.5" fill="#2C2C2C"/><circle cx="73" cy="42.5" r="2.5" fill="#2C2C2C"/>
+            <ellipse cx="62" cy="49" rx="2.5" ry="2" fill="#E8B090"/>
+            <path d="M56 55 L68 55" stroke="#C49078" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M44 35 Q50 33.5 56 36" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M68 36 Q74 33.5 80 35" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+          <circle cx="98" cy="24" r="4" fill="none" stroke="#A8B4C0" stroke-width="1.2"/>
+          <circle cx="104" cy="15" r="2.5" fill="none" stroke="#A8B4C0" stroke-width="1"/>
+          <text x="95" y="28" font-size="7" fill="#8A96A2">?</text>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>托腮凝思 · 灵光将至</h3>
+        <div class="char-tags"><span class="tag blue">伏案而坐</span><span class="tag">单手托腮</span><span class="tag blue">沉思</span></div>
+        <p>坐在木桌前，右手手肘支在桌面、掌心托住脸颊，头微微偏向手侧 8°。左手轻搭桌沿。眼睛望向斜上方虚空处，嘴唇抿成一条平直细线，头顶浮起一串渐大的思考泡泡。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">端坐桌前，上身前倾 10°</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">右手托腮，左手扶桌沿</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">偏斜 8°，视线飘向右上方</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">双唇轻抿成线，眉头微聚不皱，眼神失焦放空</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">头顶思考泡泡 + 小问号，暖木色书桌</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">加载/思考中状态</span><span class="scene-pill">知识专栏头图</span><span class="scene-pill">解题场景</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #03 仰头大笑 · 欢快 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg3">
+        <span class="num">03</span><span class="mood">欢快</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <path d="M34 66 Q60 58 86 66 L90 102 Q60 112 30 102Z" fill="#7CB388"/>
+          <path d="M42 102 L40 115" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M78 102 L82 114" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="39" cy="118" rx="7" ry="4" fill="#3D6A4A"/><ellipse cx="84" cy="117" rx="7" ry="4" fill="#3D6A4A"/>
+          <path d="M40 72 Q50 82 58 84" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M86 70 Q98 64 100 52" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <g transform="rotate(-16 60 38)">
+            <circle cx="60" cy="38" r="24" fill="#F5D5B8"/>
+            <path d="M36 30 Q34 16 52 13 Q60 11 68 13 Q86 16 84 30 Q88 36 84 42 Q80 28 60 26 Q40 28 36 42 Q32 36 36 30Z" fill="#E8E4E0"/>
+            <ellipse cx="35" cy="42" rx="5.5" ry="7" fill="#E8C4A8"/><ellipse cx="85" cy="42" rx="5.5" ry="7" fill="#E8C4A8"/>
+            <rect x="41" y="36" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="64" y="36" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="56" y1="42" x2="64" y2="42" stroke="#2C2C2C" stroke-width="2"/>
+            <path d="M44 42 Q48.5 39 53 42" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M67 42 Q71.5 39 76 42" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="60" cy="47" rx="2.5" ry="2" fill="#E8B090"/>
+            <path d="M50 52 Q60 64 70 52Z" fill="#C49078"/>
+            <path d="M53 57 Q60 61 67 57" stroke="#B07860" stroke-width="1" fill="none"/>
+            <circle cx="42" cy="49" r="4.5" fill="#E8A598" opacity="0.4"/><circle cx="78" cy="49" r="4.5" fill="#E8A598" opacity="0.4"/>
+            <path d="M42 33 Q48 30 55 34" stroke="#D0CCC8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+            <path d="M65 34 Q72 30 78 33" stroke="#D0CCC8" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M18 30 Q22 26 26 30" stroke="#EF9F27" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <path d="M14 40 Q18 36 22 40" stroke="#EF9F27" stroke-width="1.5" fill="none" opacity="0.4"/>
+          <circle cx="102" cy="30" r="2" fill="#EF9F27" opacity="0.5"/><circle cx="108" cy="40" r="1.5" fill="#E8A598" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>仰天大笑 · 开怀畅意</h3>
+        <div class="char-tags"><span class="tag coral">站姿后仰</span><span class="tag">扶腹+扬臂</span><span class="tag coral">欢快</span></div>
+        <p>身体向后仰 16°，一只手捂着笑到发颤的肚子，另一只手向斜上方扬起。双眼笑成倒弯的月牙，嘴巴张到最大露出畅快的笑，脸颊红晕明显，周围飘着「哈哈」声波弧线。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">站姿后仰 16°，胸腔打开</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">左手扶腹，右手向上扬起</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">大幅后仰，面朝斜上方</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">月牙眼全闭，血盆大笑露上齿，双颊绯红</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">笑声波纹弧线 + 橙色欢乐粒子</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">爆笑表情包</span><span class="scene-pill">喜报庆祝</span><span class="scene-pill">段子配图</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #04 抱臂侧立 · 沉稳 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg4">
+        <span class="num">04</span><span class="mood">沉稳可靠</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <path d="M38 64 Q62 56 84 64 L88 102 Q60 112 34 102Z" fill="#7CB388"/>
+          <path d="M44 102 L43 115" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M76 102 L78 115" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="42" cy="118" rx="7" ry="4" fill="#3D6A4A"/><ellipse cx="79" cy="118" rx="7" ry="4" fill="#3D6A4A"/>
+          <path d="M40 74 Q60 68 82 76" stroke="#6BA077" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <path d="M42 82 Q62 76 80 84" stroke="#7CB388" stroke-width="11" fill="none" stroke-linecap="round"/>
+          <circle cx="44" cy="80" r="5" fill="#F5D5B8"/><circle cx="78" cy="86" r="5" fill="#F5D5B8"/>
+          <g transform="rotate(4 58 40)">
+            <circle cx="58" cy="40" r="24" fill="#F5D5B8"/>
+            <path d="M34 32 Q32 18 50 15 Q58 13 66 15 Q84 18 82 32 Q86 38 82 44 Q78 30 58 28 Q38 30 34 44 Q30 38 34 32Z" fill="#E8E4E0"/>
+            <ellipse cx="33" cy="44" rx="5.5" ry="7" fill="#E8C4A8"/><ellipse cx="83" cy="44" rx="5.5" ry="7" fill="#E8C4A8"/>
+            <rect x="39" y="38" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="62" y="38" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="54" y1="44" x2="62" y2="44" stroke="#2C2C2C" stroke-width="2"/>
+            <circle cx="46.5" cy="44" r="2.5" fill="#2C2C2C"/><circle cx="69.5" cy="44" r="2.5" fill="#2C2C2C"/>
+            <circle cx="47.3" cy="43.2" r="1" fill="#fff"/><circle cx="70.3" cy="43.2" r="1" fill="#fff"/>
+            <ellipse cx="58" cy="49" rx="2.5" ry="2" fill="#E8B090"/>
+            <path d="M52 55 Q58 58 64 55" stroke="#C49078" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+            <path d="M40 35.5 Q46 34 52 36" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M64 36 Q70 34 76 35.5" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>抱臂而立 · 静水流深</h3>
+        <div class="char-tags"><span class="tag blue">3/4 侧身站</span><span class="tag gold">双臂环抱</span><span class="tag blue">沉稳</span></div>
+        <p>身体呈 3/4 侧转角度，双臂在胸前交叉环抱，毛衣袖口层叠出厚实的安全感。头略偏 4° 打量前方，嘴角保持克制的浅弧线。像一位靠得住的老朋友，无需言语已给足安心。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">3/4 侧身，双脚微错开，重心偏后脚</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">双臂胸前交叉环抱，双手收于臂弯</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">正视偏转 4°，目光平视稳定</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">浅弧微笑不露齿，眉形平直，眼神笃定包容</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">冷灰蓝背景，无杂饰，突出稳重</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">专业背书页</span><span class="scene-pill">导师人设</span><span class="scene-pill">FAQ 客服形象</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #05 抱膝独坐 · 忧郁 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg5">
+        <span class="num">05</span><span class="mood">忧郁</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <path d="M78 14 Q84 8 92 12 Q100 8 104 16 Q112 16 110 24 Q104 30 94 28 Q84 30 78 24Z" fill="#B4BEC8" opacity="0.7"/>
+          <line x1="86" y1="32" x2="84" y2="38" stroke="#9BB8D0" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="96" y1="34" x2="94" y2="42" stroke="#9BB8D0" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="104" y1="30" x2="103" y2="36" stroke="#9BB8D0" stroke-width="1.5" stroke-linecap="round"/>
+          <ellipse cx="60" cy="112" rx="34" ry="5" fill="#C8CGD0" opacity="0.3"/>
+          <path d="M38 78 Q40 62 60 60 Q80 62 82 78 L82 100 Q60 108 38 100Z" fill="#7CB388"/>
+          <ellipse cx="60" cy="88" rx="24" ry="16" fill="#6BA077"/>
+          <path d="M40 84 Q60 74 80 84" stroke="#7CB388" stroke-width="10" fill="none" stroke-linecap="round"/>
+          <circle cx="42" cy="86" r="4.5" fill="#F5D5B8"/><circle cx="78" cy="86" r="4.5" fill="#F5D5B8"/>
+          <ellipse cx="48" cy="106" rx="8" ry="5" fill="#3D6A4A"/><ellipse cx="72" cy="106" rx="8" ry="5" fill="#3D6A4A"/>
+          <g transform="rotate(6 60 48)">
+            <circle cx="60" cy="46" r="22" fill="#F5D5B8"/>
+            <path d="M38 38 Q36 26 52 23 Q60 21 68 23 Q84 26 82 38 Q86 44 82 50 Q78 36 60 34 Q42 36 38 50 Q34 44 38 38Z" fill="#E8E4E0"/>
+            <ellipse cx="37" cy="50" rx="5" ry="6.5" fill="#E8C4A8"/><ellipse cx="83" cy="50" rx="5" ry="6.5" fill="#E8C4A8"/>
+            <rect x="43" y="44" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="64" y="44" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="57" y1="49.5" x2="64" y2="49.5" stroke="#2C2C2C" stroke-width="2"/>
+            <path d="M46 51 Q49.5 49.5 53 51" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M67 51 Q70.5 49.5 74 51" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <ellipse cx="60" cy="55" rx="2.3" ry="1.8" fill="#E8B090"/>
+            <path d="M55 62 Q60 59.5 65 62" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M45 42 Q49 43.5 53 42.5" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M67 42.5 Q71 43.5 75 42" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>抱膝独坐 · 心事重重</h3>
+        <div class="char-tags"><span class="tag purple">蹲坐蜷缩</span><span class="tag">双臂抱膝</span><span class="tag purple">忧郁</span></div>
+        <p>整个人蜷成一小团坐在地上，双膝收拢至胸前，双臂环抱住膝盖，下巴轻轻搁在膝头。头顶飘着一朵下小雨的乌云。眉毛外撇呈八字，嘴角向下抿起，眼帘低垂——今天的心情有点灰。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">席地蹲坐，身体蜷缩成团状</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">双臂环抱膝盖，下巴搁膝</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">低垂 6°，视线落向地面</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">八字眉，倒挂嘴角，眼睑半闭遮住高光</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">头顶小雨云 + 三道雨丝，冷灰蓝调</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">emo 表情包</span><span class="scene-pill">安慰互动</span><span class="scene-pill">空状态页（无数据）</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #06 颔首行礼 · 优雅 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg6">
+        <span class="num">06</span><span class="mood">优雅</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <g transform="rotate(22 60 90)">
+            <path d="M36 60 Q60 52 84 60 L88 98 Q60 108 32 98Z" fill="#7CB388"/>
+            <line x1="38" y1="70" x2="82" y2="70" stroke="#6BA077" stroke-width="0.6" opacity="0.5"/>
+            <path d="M40 68 Q56 74 62 70" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <path d="M84 66 Q98 70 104 80" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <circle cx="106" cy="83" r="5" fill="#F5D5B8"/>
+            <g transform="rotate(8 60 38)">
+              <circle cx="60" cy="38" r="23" fill="#F5D5B8"/>
+              <path d="M37 30 Q35 17 52 14 Q60 12 68 14 Q85 17 83 30 Q87 36 83 42 Q79 28 60 26 Q41 28 37 42 Q33 36 37 30Z" fill="#E8E4E0"/>
+              <ellipse cx="36" cy="42" rx="5" ry="6.5" fill="#E8C4A8"/><ellipse cx="84" cy="42" rx="5" ry="6.5" fill="#E8C4A8"/>
+              <rect x="42" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+              <rect x="64" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+              <line x1="56" y1="41.5" x2="64" y2="41.5" stroke="#2C2C2C" stroke-width="2"/>
+              <path d="M45 42 Q49 44 53 42" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <path d="M67 42 Q71 44 75 42" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+              <ellipse cx="60" cy="47" rx="2.3" ry="1.8" fill="#E8B090"/>
+              <path d="M55 53 Q60 56 65 53" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              <path d="M44 33 Q49 31.5 54 34" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+              <path d="M66 34 Q71 31.5 76 33" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            </g>
+          </g>
+          <path d="M42 108 L41 118" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M74 106 L77 117" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M14 30 Q18 24 24 28 Q22 34 16 34Z" fill="#E8A598" opacity="0.5"/>
+          <path d="M100 20 Q104 14 110 18 Q108 24 102 24Z" fill="#D4B896" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>颔首行礼 · 绅士风度</h3>
+        <div class="char-tags"><span class="tag gold">前倾鞠躬</span><span class="tag">抚胸后摆手</span><span class="tag gold">优雅</span></div>
+        <p>上身优雅前倾 22° 行绅士礼，右手横放轻抚胸口，左手向身后自然舒展打开。双眼温柔阖起，嘴角挂着谦逊温润的笑意。整个动作如同舞台谢幕，庄重又不失亲切，空中飘落两片花瓣。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">立姿前倾鞠躬 22°，双腿并拢挺直</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">右手抚胸，左手向后下方舒展</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">随躯干前倾再低 8°</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">双眼轻闭呈下弯弧线，含蓄浅笑，眉形柔和</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">飘落花瓣 ×2，暖米色舞台光</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">感谢页</span><span class="scene-pill">邀请函</span><span class="scene-pill">服务完成致谢</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #07 踮脚眺望 · 憧憬 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg7">
+        <span class="num">07</span><span class="mood">憧憬好奇</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <circle cx="100" cy="20" r="9" fill="#F5D889" opacity="0.8"/>
+          <line x1="100" y1="6" x2="100" y2="10" stroke="#F5D889" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="88" y1="12" x2="91" y2="15" stroke="#F5D889" stroke-width="1.5" stroke-linecap="round"/>
+          <line x1="112" y1="12" x2="109" y2="15" stroke="#F5D889" stroke-width="1.5" stroke-linecap="round"/>
+          <path d="M36 62 Q60 55 84 62 L87 98 Q60 107 33 98Z" fill="#7CB388"/>
+          <path d="M44 98 L43 108" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M76 98 L77 108" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="44" cy="110" rx="6" ry="3.5" fill="#3D6A4A" transform="rotate(-18 44 110)"/>
+          <ellipse cx="78" cy="110" rx="6" ry="3.5" fill="#3D6A4A" transform="rotate(-18 78 110)"/>
+          <line x1="38" y1="115" x2="84" y2="115" stroke="#C8D4C8" stroke-width="1" stroke-dasharray="2,2"/>
+          <path d="M38 68 Q30 78 36 88" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M84 66 Q94 56 82 46" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <g transform="rotate(-6 60 38)">
+            <circle cx="60" cy="38" r="23" fill="#F5D5B8"/>
+            <path d="M37 30 Q35 17 52 14 Q60 12 68 14 Q85 17 83 30 Q87 36 83 42 Q79 28 60 26 Q41 28 37 42 Q33 36 37 30Z" fill="#E8E4E0"/>
+            <rect x="48" y="24" width="26" height="7" rx="3.5" fill="#F5D5B8" transform="rotate(-6 61 27)"/>
+            <ellipse cx="36" cy="42" rx="5" ry="6.5" fill="#E8C4A8"/><ellipse cx="84" cy="42" rx="5" ry="6.5" fill="#E8C4A8"/>
+            <rect x="42" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="64" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="56" y1="41.5" x2="64" y2="41.5" stroke="#2C2C2C" stroke-width="2"/>
+            <circle cx="49" cy="41" r="2.8" fill="#2C2C2C"/><circle cx="71" cy="41" r="2.8" fill="#2C2C2C"/>
+            <circle cx="50" cy="40" r="1.2" fill="#fff"/><circle cx="72" cy="40" r="1.2" fill="#fff"/>
+            <ellipse cx="60" cy="47" rx="2.3" ry="1.8" fill="#E8B090"/>
+            <ellipse cx="60" cy="53" rx="3" ry="2.5" fill="#C49078"/>
+            <path d="M44 33 Q49 30 54 33" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M66 33 Q71 30 76 33" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>踮脚眺望 · 心向远方</h3>
+        <div class="char-tags"><span class="tag">踮脚拉伸</span><span class="tag gold">搭凉棚远眺</span><span class="tag">憧憬</span></div>
+        <p>双脚脚尖踮起、脚跟离地，身体向上拉伸到最长。右手平搭在眉骨上方作「凉棚」状遮光远眺，左手在身侧后摆保持平衡。眼睛瞪得圆圆的充满期待，嘴巴微张似要惊呼——远方有什么好东西！</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">踮脚直立，躯干向上拉伸，脚跟悬空</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">右手搭凉棚遮光，左手后摆平衡</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">上仰 6°，目光投向远方地平线</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">圆睁大眼带高光，嘴微张成小 o，眉毛高挑</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">右上角小太阳，脚下虚线示意踮起</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">敬请期待页</span><span class="scene-pill">新品预告</span><span class="scene-pill">旅行主题</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #08 背手漫步 · 睿智 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg8">
+        <span class="num">08</span><span class="mood">睿智从容</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <path d="M40 62 Q62 55 82 62 L86 100 Q60 109 36 100Z" fill="#7CB388"/>
+          <line x1="42" y1="72" x2="80" y2="72" stroke="#6BA077" stroke-width="0.6" opacity="0.5"/>
+          <line x1="41" y1="82" x2="81" y2="82" stroke="#6BA077" stroke-width="0.6" opacity="0.5"/>
+          <path d="M46 100 L38 112" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M74 100 L80 111" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="36" cy="115" rx="7" ry="4" fill="#3D6A4A"/><ellipse cx="83" cy="114" rx="7" ry="4" fill="#3D6A4A"/>
+          <path d="M42 68 Q34 80 44 88" stroke="#F5D5B8" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <path d="M80 68 Q88 80 78 88" stroke="#F5D5B8" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <ellipse cx="61" cy="90" rx="10" ry="6" fill="#F5D5B8"/>
+          <g transform="rotate(3 61 38)">
+            <circle cx="61" cy="38" r="23" fill="#F5D5B8"/>
+            <path d="M38 30 Q36 17 53 14 Q61 12 69 14 Q86 17 84 30 Q88 36 84 42 Q80 28 61 26 Q42 28 38 42 Q34 36 38 30Z" fill="#E8E4E0"/>
+            <ellipse cx="37" cy="42" rx="5" ry="6.5" fill="#E8C4A8"/><ellipse cx="85" cy="42" rx="5" ry="6.5" fill="#E8C4A8"/>
+            <rect x="43" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="65" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="57" y1="41.5" x2="65" y2="41.5" stroke="#2C2C2C" stroke-width="2"/>
+            <path d="M46 41 Q49.5 42.5 53 41.5" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <path d="M68 41.5 Q71.5 42.5 75 41" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="61" cy="47" rx="2.3" ry="1.8" fill="#E8B090"/>
+            <path d="M56 53 Q61 56 66 53" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M45 33 Q50 31.5 55 34" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M67 34 Q72 31.5 77 33" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <path d="M16 100 Q20 92 18 84" stroke="#A8D5B2" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <ellipse cx="18" cy="82" rx="3" ry="5" fill="#A8D5B2" opacity="0.5"/>
+          <path d="M102 96 Q106 88 104 80" stroke="#A8D5B2" stroke-width="1.5" fill="none" opacity="0.6"/>
+          <ellipse cx="104" cy="78" rx="3" ry="5" fill="#A8D5B2" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>背手漫步 · 胸有丘壑</h3>
+        <div class="char-tags"><span class="tag">侧身踱步</span><span class="tag blue">双手背后</span><span class="tag">睿智</span></div>
+        <p>典型的长者踱步姿态——双手在身后交叠相握，脊背舒展，步子迈得不紧不慢。眼睛眯成两条阅尽千帆的细线，嘴角是了然于胸的浅笑。仿佛正在庭院里边走边参悟着什么，两侧有新芽点缀。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">缓步行进，步幅小而稳，躯干正直</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">双手背于身后交叠相握</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">正视微偏 3°，目光平远</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">眯眼含笑成细线，嘴角浅弧，气定神闲</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">两侧嫩芽新叶，禅意庭院留白</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">人生哲理内容</span><span class="scene-pill">长辈问候</span><span class="scene-pill">读书栏目</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #09 摊手耸肩 · 俏皮 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg9">
+        <span class="num">09</span><span class="mood">俏皮无奈</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <path d="M36 60 Q60 50 84 60 L88 100 Q60 110 32 100Z" fill="#7CB388"/>
+          <path d="M36 60 Q60 52 84 60" stroke="#6BA077" stroke-width="2" fill="none"/>
+          <path d="M44 100 L42 113" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M76 100 L78 113" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="41" cy="116" rx="7" ry="4" fill="#3D6A4A"/><ellipse cx="79" cy="116" rx="7" ry="4" fill="#3D6A4A"/>
+          <path d="M38 66 Q22 70 16 62" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M82 66 Q98 70 104 62" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="14" cy="59" rx="6" ry="4" fill="#F5D5B8" transform="rotate(-20 14 59)"/>
+          <ellipse cx="106" cy="59" rx="6" ry="4" fill="#F5D5B8" transform="rotate(20 106 59)"/>
+          <g transform="rotate(9 60 36)">
+            <circle cx="60" cy="36" r="23" fill="#F5D5B8"/>
+            <path d="M37 28 Q35 15 52 12 Q60 10 68 12 Q85 15 83 28 Q87 34 83 40 Q79 26 60 24 Q41 26 37 40 Q33 34 37 28Z" fill="#E8E4E0"/>
+            <ellipse cx="36" cy="40" rx="5" ry="6.5" fill="#E8C4A8"/><ellipse cx="84" cy="40" rx="5" ry="6.5" fill="#E8C4A8"/>
+            <rect x="42" y="34" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="64" y="34" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="56" y1="39.5" x2="64" y2="39.5" stroke="#2C2C2C" stroke-width="2"/>
+            <path d="M45 40 Q49 38 53 40" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="71" cy="39.5" r="2.5" fill="#2C2C2C"/><circle cx="71.8" cy="38.7" r="1" fill="#fff"/>
+            <ellipse cx="60" cy="45" rx="2.3" ry="1.8" fill="#E8B090"/>
+            <path d="M54 51 Q58 54 63 51 Q66 49.5 68 51" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M44 31 Q49 29 54 31.5" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M66 30 Q71 28 76 31" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <text x="14" y="34" font-size="13" fill="#C4A886" font-weight="bold" transform="rotate(-12 18 30)">?</text>
+          <text x="98" y="26" font-size="10" fill="#C4A886" transform="rotate(14 100 22)">?</text>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>摊手耸肩 · 我能怎办</h3>
+        <div class="char-tags"><span class="tag coral">耸肩歪头</span><span class="tag">双手摊开</span><span class="tag coral">俏皮</span></div>
+        <p>双肩高高耸起（毛衣领口都被顶得变形），双臂向两侧摊开、掌心朝天，头向右歪 9°。一只眼睛无奈闭起、另一只挑眉睁着，嘴角扯出一个哭笑不得的波浪线。两侧飘着大小问号——「这事儿真不赖我呀」。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">站姿耸肩，肩线明显上提</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">双手向两侧摊开，掌心向上</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">右歪 9°，配合无辜表情</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">单眼闭+单眉挑，波浪嘴角，哭笑不得</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">左右漂浮问号 ×2，暖橙背景</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">无奈表情包</span><span class="scene-pill">404 页面</span><span class="scene-pill">吐槽互动</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #10 点赞打气 · 鼓励 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg10">
+        <span class="num">10</span><span class="mood">鼓励赞许</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <path d="M34 62 Q60 54 86 62 L90 100 Q60 110 30 100Z" fill="#7CB388"/>
+          <path d="M42 100 L40 114" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M78 100 L80 114" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="39" cy="117" rx="7" ry="4" fill="#3D6A4A"/><ellipse cx="81" cy="117" rx="7" ry="4" fill="#3D6A4A"/>
+          <path d="M36 68 Q28 78 34 88" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M84 68 Q96 62 98 50" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="99" cy="46" rx="6.5" ry="5" fill="#F5D5B8"/>
+          <rect x="96" y="32" width="6" height="12" rx="3" fill="#F5D5B8"/>
+          <path d="M108 34 L111 30 M112 40 L116 38 M110 46 L114 47" stroke="#D4B896" stroke-width="1.5" stroke-linecap="round"/>
+          <g transform="rotate(-4 58 40)">
+            <circle cx="58" cy="40" r="23" fill="#F5D5B8"/>
+            <path d="M35 32 Q33 19 50 16 Q58 14 66 16 Q83 19 81 32 Q85 38 81 44 Q77 30 58 28 Q39 30 35 44 Q31 38 35 32Z" fill="#E8E4E0"/>
+            <ellipse cx="34" cy="44" rx="5" ry="6.5" fill="#E8C4A8"/><ellipse cx="82" cy="44" rx="5" ry="6.5" fill="#E8C4A8"/>
+            <rect x="40" y="38" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="62" y="38" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="54" y1="43.5" x2="62" y2="43.5" stroke="#2C2C2C" stroke-width="2"/>
+            <circle cx="47" cy="43.5" r="2.5" fill="#2C2C2C"/><circle cx="47.8" cy="42.7" r="1" fill="#fff"/>
+            <path d="M65 43.5 Q68.5 41.5 72 43.5" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <ellipse cx="58" cy="49" rx="2.3" ry="1.8" fill="#E8B090"/>
+            <path d="M51 55 Q58 60 65 54" stroke="#C49078" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <circle cx="41" cy="51" r="4" fill="#E8A598" opacity="0.3"/><circle cx="75" cy="50" r="4" fill="#E8A598" opacity="0.3"/>
+            <path d="M41 35 Q46 33 51 35.5" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M63 35 Q68 32.5 74 34.5" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>点赞打气 · 你最棒</h3>
+        <div class="char-tags"><span class="tag">正面微倾</span><span class="tag gold">单手竖拇指</span><span class="tag">鼓励</span></div>
+        <p>面向观众微微前倾表示亲近，右手高举握拳、大拇指用力竖起，拇指旁迸出三道小小的强调线。右眼配合俏皮地眨起，左眼亮晶晶，咧嘴歪笑露出一点牙。是长辈那种毫不吝啬的夸奖：「好样的！」</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">正面站姿，上身向观众前倾 4°</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">右手竖大拇指高举至肩上，左手后摆</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">微歪 4°，直视观众</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">右眼眨闭+左眼高光，歪嘴大笑，双颊微红</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">拇指旁三道强调线，清新绿背景</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">任务完成反馈</span><span class="scene-pill">点赞互动</span><span class="scene-pill">学习打卡鼓励</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #11 侧卧撑头 · 慵懒 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg11">
+        <span class="num">11</span><span class="mood">慵懒放松</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <ellipse cx="60" cy="102" rx="52" ry="8" fill="#E4D9C4" opacity="0.6"/>
+          <path d="M38 78 Q60 70 92 76 L96 94 Q60 102 34 96Z" fill="#7CB388"/>
+          <line x1="42" y1="84" x2="90" y2="84" stroke="#6BA077" stroke-width="0.6" opacity="0.5"/>
+          <path d="M92 80 Q106 84 108 92" stroke="#4A7C59" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M90 88 Q102 92 104 98" stroke="#4A7C59" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <ellipse cx="111" cy="94" rx="5.5" ry="3.5" fill="#3D6A4A"/><ellipse cx="107" cy="100" rx="5.5" ry="3.5" fill="#3D6A4A"/>
+          <path d="M40 82 Q34 68 40 58" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+          <path d="M62 84 Q58 92 50 92" stroke="#F5D5B8" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <g transform="rotate(14 44 44)">
+            <circle cx="44" cy="42" r="22" fill="#F5D5B8"/>
+            <path d="M22 34 Q20 22 36 19 Q44 17 52 19 Q68 22 66 34 Q70 40 66 46 Q62 32 44 30 Q26 32 22 46 Q18 40 22 34Z" fill="#E8E4E0"/>
+            <ellipse cx="21" cy="46" rx="5" ry="6.5" fill="#E8C4A8"/><ellipse cx="67" cy="46" rx="5" ry="6.5" fill="#E8C4A8"/>
+            <rect x="27" y="40" width="13" height="10.5" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="48" y="40" width="13" height="10.5" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="40" y1="45" x2="48" y2="45" stroke="#2C2C2C" stroke-width="2"/>
+            <path d="M30 46 Q33.5 44.5 37 46" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M51 46 Q54.5 44.5 58 46" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <ellipse cx="44" cy="51" rx="2.2" ry="1.7" fill="#E8B090"/>
+            <path d="M40 56.5 Q44 59 48 56.5" stroke="#C49078" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M29 37 Q33.5 35.5 38 37.5" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M50 37.5 Q54.5 35.5 59 37" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <text x="88" y="30" font-size="11" fill="#B4A488" opacity="0.7" font-style="italic">z</text>
+          <text x="96" y="22" font-size="14" fill="#B4A488" opacity="0.5" font-style="italic">Z</text>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>侧卧撑头 · 偷得浮生</h3>
+        <div class="char-tags"><span class="tag gold">侧躺卧姿</span><span class="tag">单肘撑头</span><span class="tag gold">慵懒</span></div>
+        <p>整个人侧躺在地毯上，左手手肘撑地、掌心托着脑袋，右手随意搭在身前，双腿叠放自然弯曲。眼睛半睁半闭成慵懒的缝，嘴角挂着满足的浅笑，头顶飘着一大一小两个「Z」。周末的下午就该这样过。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">水平侧卧，身体呈舒展 S 形，双腿叠放</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">左肘撑地托头，右手搭身前</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">倚靠倾斜 14°，重量交给手掌</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">半阖眼帘，恬淡浅笑，全脸肌肉松弛</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">米色地毯 + 漂浮 zZ，午后暖光</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">周末/休假问候</span><span class="scene-pill">休息提醒</span><span class="scene-pill">摸鱼表情包</span></div>
+      </div>
+    </div>
+
+    <!-- ============ #12 合十恳请 · 恳切 ============ -->
+    <div class="char-card">
+      <div class="char-visual bg12">
+        <span class="num">12</span><span class="mood">恳切感激</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120">
+          <g transform="rotate(6 60 85)">
+            <path d="M36 62 Q60 54 84 62 L88 100 Q60 110 32 100Z" fill="#7CB388"/>
+            <path d="M40 70 Q52 80 56 84" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <path d="M80 70 Q68 80 64 84" stroke="#F5D5B8" stroke-width="6.5" fill="none" stroke-linecap="round"/>
+            <path d="M56 74 L60 92 L64 74 Q60 70 56 74Z" fill="#F5D5B8"/>
+            <ellipse cx="60" cy="82" rx="5" ry="10" fill="#F5D5B8"/>
+            <line x1="60" y1="74" x2="60" y2="90" stroke="#E8C4A8" stroke-width="0.8"/>
+          </g>
+          <path d="M44 106 L43 117" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <path d="M76 106 L78 117" stroke="#4A7C59" stroke-width="9" stroke-linecap="round"/>
+          <g transform="rotate(7 60 38)">
+            <circle cx="60" cy="38" r="23" fill="#F5D5B8"/>
+            <path d="M37 30 Q35 17 52 14 Q60 12 68 14 Q85 17 83 30 Q87 36 83 42 Q79 28 60 26 Q41 28 37 42 Q33 36 37 30Z" fill="#E8E4E0"/>
+            <ellipse cx="36" cy="42" rx="5" ry="6.5" fill="#E8C4A8"/><ellipse cx="84" cy="42" rx="5" ry="6.5" fill="#E8C4A8"/>
+            <rect x="42" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <rect x="64" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+            <line x1="56" y1="41.5" x2="64" y2="41.5" stroke="#2C2C2C" stroke-width="2"/>
+            <circle cx="49" cy="41.5" r="3.2" fill="#2C2C2C"/><circle cx="71" cy="41.5" r="3.2" fill="#2C2C2C"/>
+            <circle cx="50.2" cy="40.2" r="1.4" fill="#fff"/><circle cx="72.2" cy="40.2" r="1.4" fill="#fff"/>
+            <circle cx="48" cy="43" r="0.7" fill="#fff" opacity="0.8"/><circle cx="70" cy="43" r="0.7" fill="#fff" opacity="0.8"/>
+            <ellipse cx="60" cy="47" rx="2.3" ry="1.8" fill="#E8B090"/>
+            <path d="M55 53 Q60 55.5 65 53" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            <path d="M44 34 Q49 32 54 35" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <path d="M66 35 Q71 32 76 34" stroke="#D0CCC8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+            <circle cx="42" cy="49" r="4" fill="#E8A598" opacity="0.35"/><circle cx="78" cy="49" r="4" fill="#E8A598" opacity="0.35"/>
+          </g>
+          <path d="M18 34 Q21 31 24 34 Q27 37 24 40 Q21 43 18 40 Q15 37 18 34Z" fill="#E8A598" opacity="0.5"/>
+          <circle cx="102" cy="28" r="1.8" fill="#D4B896"/><circle cx="108" cy="38" r="1.3" fill="#D4B896" opacity="0.7"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>合十恳请 · 拜托拜托</h3>
+        <div class="char-tags"><span class="tag coral">微弯腰</span><span class="tag purple">双手合十</span><span class="tag coral">恳切</span></div>
+        <p>身体向前微弯 6°，双手掌心相对合十举在胸前，指尖朝上。眼睛放大 130% 变成水汪汪的「小狗眼」，多加两颗高光点，眉毛委屈上挑，小嘴抿着。撒娇式请求三连：拜托了、谢谢你、求求了。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">身体姿态</span><span class="spec-val">立姿前倾 6°，双肩内收显乖巧</span></div>
+          <div class="spec-row"><span class="spec-label">手势动作</span><span class="spec-val">双手胸前合十，指尖向上</span></div>
+          <div class="spec-row"><span class="spec-label">头部角度</span><span class="spec-val">前倾低头 7°，抬眼看观众</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">130% 放大瞳孔+双重高光，八字软眉，抿嘴</span></div>
+          <div class="spec-row"><span class="spec-label">氛围元素</span><span class="spec-val">侧边小爱心 + 闪光点，樱粉背景</span></div>
+        </div>
+        <div class="scenes"><b style="font-size:12px;color:var(--mg-dark)">适用：</b><span class="scene-pill">求关注/求赞</span><span class="scene-pill">感谢粉丝</span><span class="scene-pill">许愿祈福</span></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ 差异化校验矩阵 ============ -->
+<div class="section">
+  <h2 class="section-title">十二态差异化校验矩阵</h2>
+  <p class="section-desc">逐项核对确保姿态与情绪零重复 —— 8 类体位、12 种手势、12 种情绪均唯一。</p>
+  <table class="matrix-table">
+    <thead>
+      <tr><th>#</th><th>造型名称</th><th>体位类别</th><th>核心手势</th><th>头部角度</th><th>情绪</th><th>情绪极性</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>01</td><td>叉腰远望</td><td>直立·正面</td><td>双手叉腰</td><td>上抬 5°</td><td>自信</td><td>正面·高能</td></tr>
+      <tr><td>02</td><td>托腮凝思</td><td>坐姿·伏案</td><td>单手托腮</td><td>侧偏 8°</td><td>沉思</td><td>中性·低能</td></tr>
+      <tr><td>03</td><td>仰天大笑</td><td>站姿·后仰 16°</td><td>扶腹+扬臂</td><td>大幅后仰</td><td>欢快</td><td>正面·高能</td></tr>
+      <tr><td>04</td><td>抱臂而立</td><td>站姿·3/4 侧身</td><td>双臂环抱</td><td>正视偏 4°</td><td>沉稳可靠</td><td>中性·稳定</td></tr>
+      <tr><td>05</td><td>抱膝独坐</td><td>蹲坐·蜷缩</td><td>双臂抱膝</td><td>低垂 6°</td><td>忧郁</td><td>负面·低能</td></tr>
+      <tr><td>06</td><td>颔首行礼</td><td>立姿·前倾 22°</td><td>抚胸+后摆手</td><td>随躯干低 8°</td><td>优雅</td><td>正面·柔和</td></tr>
+      <tr><td>07</td><td>踮脚眺望</td><td>踮脚·拉伸</td><td>搭凉棚</td><td>上仰 6°</td><td>憧憬好奇</td><td>正面·期待</td></tr>
+      <tr><td>08</td><td>背手漫步</td><td>行进·缓步</td><td>双手背后</td><td>正视偏 3°</td><td>睿智从容</td><td>中性·稳定</td></tr>
+      <tr><td>09</td><td>摊手耸肩</td><td>站姿·耸肩</td><td>双手摊开</td><td>右歪 9°</td><td>俏皮无奈</td><td>负面·萌化</td></tr>
+      <tr><td>10</td><td>点赞打气</td><td>站姿·前倾 4°</td><td>单手竖拇指</td><td>微歪 4°</td><td>鼓励赞许</td><td>正面·互动</td></tr>
+      <tr><td>11</td><td>侧卧撑头</td><td>卧姿·侧躺</td><td>单肘撑头</td><td>倚斜 14°</td><td>慵懒放松</td><td>中性·低能</td></tr>
+      <tr><td>12</td><td>合十恳请</td><td>立姿·前倾 6°</td><td>双手合十</td><td>低头抬眼 7°</td><td>恳切感激</td><td>负面·撒娇</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="footer">
+  <p>绿老头 · 同装十二态 Pose &amp; Emotion System &copy; 2026</p>
+  <p style="margin-top:8px;font-size:12px;">服装元素全程锁定：抹茶绿针织毛衣 #7CB388 · 深绿休闲裤 #4A7C59 · 黑圆框眼镜 · 银白卷发</p>
+</div>
+
+</body>
+</html>

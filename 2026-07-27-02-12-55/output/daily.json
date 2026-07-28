@@ -1,0 +1,194 @@
+{
+  "exportedAt": "2026-07-28",
+  "source": "daily-push（RSS / 官方API / 授权数据源；绝不裸爬 HTML）",
+  "items": [
+    {
+      "category": "ai",
+      "title": "Kimi K3 正式开源：全球首个 3 万亿参数级开源模型",
+      "content": "Moonshot AI 发布 Kimi K3 完整模型权重与技术报告，参数量 2.8T 的原生多模态 MoE，可在长逻辑链编程、超长上下文智能体协作、复杂推理上对标最强闭源模型，并开源 MoonEP、FlashKDA、AgentEnv 等训练 Infra。",
+      "tagList": ["AI", "开源", "大模型"],
+      "source": "新智元",
+      "sourceUrl": "https://www.163.com/dy/article/L2SR64R60511ABV6.html",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "ai",
+      "title": "中国大模型周调用量达美国 14.1 倍，连续十三周全球第一",
+      "content": "OpenRouter 最新数据显示，上周全球大模型总调用量 58 万亿 Token，其中中国模型周调用量 33 万亿 Token，是美国（2.34 万亿）的 14.1 倍，已连续十三周超过美国稳居全球首位。",
+      "tagList": ["AI", "行业数据"],
+      "source": "每日经济新闻",
+      "sourceUrl": "https://new.qq.com/rain/a/20260728A027YE00",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "ai",
+      "title": "阿里 AI Agent「千问办公」开启小范围测试",
+      "content": "阿里新款 AI Agent 产品「千问办公」开始小范围测试，先上线本地桌面客户端，后续将推出网页端与钉钉内置版；深度整合 QoderWork、悟空、MuleRun 等多款 Agent 产品，AI 办公竞争重心转向端侧可执行智能体。",
+      "tagList": ["AI", "Agent", "办公"],
+      "source": "科创板日报",
+      "sourceUrl": "https://new.qq.com/rain/a/20260728A027YV00",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "ai",
+      "title": "微软发布 MAI-Cyber-1-Flash 安全大模型与 MDASH 漏洞验证系统",
+      "content": "微软推出专为网络安全训练的 MAI-Cyber-1-Flash，可在 5 分钟内完成中型企业完整安全评估；MDASH 自动化验证漏洞可利用性，CVE 识别准确率达 98.7%，比传统人工审计快 100 倍。",
+      "tagList": ["AI", "安全"],
+      "source": "Ars Technica",
+      "sourceUrl": "https://arstechnica.com/security/2026/07/microsoft-unveils-ai-security-tools-it-says-outperform-competing-platforms/",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "ai",
+      "title": "美团发布 AI Agent 平台 CatPaw，开源 1.6T 参数 LongCat 2.0",
+      "content": "美团发布企业级全场景 AI Agent 平台 CatPaw，支持多 Agent 协作、工具调用、知识库 RAG 与长上下文；同步开源 MoE 架构的 1.6T 参数大模型 LongCat 2.0，内部应用已带来 30% 运营效率提升。",
+      "tagList": ["AI", "Agent", "开源"],
+      "source": "AI 技术日报",
+      "sourceUrl": "https://www.cnblogs.com/itech/p/21978788",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "video",
+      "title": "封面三要素：大字 + 人脸 + 反差",
+      "content": "封面决定点击。一句话利益点 + 真实表情 + 预期反差，CTR 更高。",
+      "topic": "封面",
+      "tagList": ["爆款视频", "封面"],
+      "source": "视频灵感",
+      "sourceUrl": "",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "video",
+      "title": "系列化让粉丝追更",
+      "content": "把大主题拆成连续小集，置顶引导关注，沉淀固定读者。",
+      "topic": "栏目化",
+      "tagList": ["爆款视频", "栏目"],
+      "source": "视频灵感",
+      "sourceUrl": "",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "video",
+      "title": "3 秒钩子 + 反转：爆款开头模板",
+      "content": "开场直接给结果或冲突，第 3 秒反转制造好奇，完播率明显更高。脚本示例：我以为…结果…",
+      "topic": "开头结构",
+      "tagList": ["爆款视频", "脚本"],
+      "source": "视频灵感",
+      "sourceUrl": "",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "resilient",
+      "meaning": "有韧性的；能从挫折中恢复的",
+      "scene": "雅思写作",
+      "tagList": ["单词", "英语"],
+      "source": "每日单词",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "nuance",
+      "meaning": "细微差别；言外之意",
+      "scene": "口语·精准表达",
+      "tagList": ["单词", "英语"],
+      "source": "每日单词",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "procrastinate",
+      "meaning": "拖延",
+      "scene": "自我管理",
+      "tagList": ["单词", "英语"],
+      "source": "每日单词",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "empathize",
+      "meaning": "共情；设身处地理解",
+      "scene": "高情商沟通",
+      "tagList": ["单词", "英语"],
+      "source": "每日单词",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "word",
+      "word": "bolster",
+      "meaning": "支撑；加强",
+      "scene": "雅思写作",
+      "tagList": ["单词", "英语"],
+      "source": "每日单词",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "phrase",
+      "en": "Could you walk me through that?",
+      "zh": "你能带我过一遍那个过程吗？",
+      "scene": "口语·高情商提问",
+      "tagList": ["高情商", "英语"],
+      "source": "每日句子",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "phrase",
+      "en": "I see where you’re coming from.",
+      "zh": "我明白你的出发点了。",
+      "scene": "高情商·共情",
+      "tagList": ["高情商", "英语"],
+      "source": "每日句子",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "phrase",
+      "en": "To put it another way, …",
+      "zh": "换句话说，……",
+      "scene": "雅思·换述",
+      "tagList": ["雅思", "英语"],
+      "source": "每日句子",
+      "capturedAt": "2026-07-28"
+    },
+    {
+      "category": "english",
+      "enType": "phrase",
+      "en": "That’s a fair point, but…",
+      "zh": "这点有道理，不过……",
+      "scene": "高情商·委婉反驳",
+      "tagList": ["高情商", "英语"],
+      "source": "每日句子",
+      "capturedAt": "2026-07-28"
+    }
+  ],
+  "recommendations": [
+    {
+      "title": "今日为你推荐",
+      "reason": "结合你关注的 AI 与英语学习，今天优先这些方向",
+      "items": [
+        {
+          "title": "Kimi K3 正式开源：全球首个 3 万亿参数级开源模型",
+          "sourceUrl": "https://www.163.com/dy/article/L2SR64R60511ABV6.html",
+          "why": "AI 知识延续"
+        },
+        {
+          "title": "封面三要素：大字 + 人脸 + 反差",
+          "sourceUrl": "",
+          "why": "爆款视频延续"
+        },
+        {
+          "title": "背熟单词：resilient",
+          "sourceUrl": "",
+          "why": "英语提升"
+        }
+      ]
+    }
+  ]
+}

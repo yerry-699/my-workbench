@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>绿老头 IP 形象系列插画方案</title>
+<style>
+  :root {
+    --mg: #7CB388;       /* 抹茶绿主色 */
+    --mg-light: #E8F2EA;  /* 抹茶浅底 */
+    --mg-mid: #A8D5B2;    /* 抹茶中调 */
+    --mg-dark: #4A7C59;   /* 抹茶深色 */
+    --mg-text: #2D5A3D;   /* 抹茶文字 */
+    --cream: #FDFBF7;     /* 奶白底 */
+    --warm: #F5EDE0;      /* 暖米 */
+    --charcoal: #333333;  /* 深灰字 */
+    --muted: #777777;     /* 次要文字 */
+    --accent-coral: #E8A598;
+    --accent-gold: #D4B896;
+    --accent-blue: #9BB8D0;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 12px rgba(74,124,89,0.08);
+  }
+  * { margin:0; padding:0; box-sizing: border-box; }
+  body { font-family: -apple-system,"PingFang SC","Noto Sans CJK SC","Helvetica Neue",sans-serif; background: var(--cream); color: var(--charcoal); line-height: 1.7; }
+
+  /* ===== Hero ===== */
+  .hero { background: linear-gradient(135deg, var(--mg-light) 0%, #fff 50%, var(--warm) 100%); padding: 60px 24px 48px; text-align: center; position:relative; overflow:hidden; }
+  .hero::before { content:''; position:absolute; top:-80px; right:-80px; width:280px; height:280px; border-radius:50%; background:rgba(124,179,136,0.1); }
+  .hero::after { content:''; position:absolute; bottom:-60px; left:-60px; width:200px; height:200px; border-radius:50%; background:rgba(212,184,150,0.12); }
+  .hero-badge { display:inline-block; background:var(--mg); color:#fff; padding:6px 18px; border-radius:20px; font-size:13px; font-weight:500; margin-bottom:16px; letter-spacing:1px; }
+  .hero h1 { font-size: clamp(28px,5vw,42px); font-weight:700; color:var(--mg-dark); margin-bottom:12px; letter-spacing:2px; }
+  .hero p { font-size:16px; color:var(--muted); max-width:600px; margin:0 auto 28px; }
+  .ref-img-wrap { display:inline-block; border-radius:50%; overflow:hidden; width:180px; height:180px; border:4px solid var(--mg); box-shadow:var(--shadow); background:#fff; position:relative; z-index:1; }
+  .ref-img-wrap img { width:100%; height:100%; object-fit:cover; }
+
+  /* ===== Section ===== */
+  .section { max-width:1100px; margin:0 auto; padding:48px 24px; }
+  .section-title { font-size:22px; font-weight:700; color:var(--mg-dark); margin-bottom:8px; display:flex; align-items:center; gap:10px; }
+  .section-title::before { content:''; width:5px; height:26px; background:var(--mg); border-radius:3px; }
+  .section-desc { color:var(--muted); margin-bottom:32px; font-size:15px; }
+
+  /* ===== DNA Cards ===== */
+  .dna-grid { display:grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap:20px; }
+  .dna-card { background:#fff; border-radius:var(--radius); padding:24px; box-shadow:var(--shadow); border:1px solid rgba(124,179,136,0.15); transition:transform .2s; }
+  .dna-card:hover { transform:translateY(-3px); }
+  .dna-icon { font-size:32px; margin-bottom:12px; }
+  .dna-card h3 { font-size:16px; color:var(--mg-dark); margin-bottom:8px; }
+  .dna-card p { font-size:13px; color:var(--muted); line-height:1.6; }
+
+  /* ===== Character Card Grid ===== */
+  .char-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap:28px; }
+  .char-card { background:#fff; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); border:1px solid rgba(124,179,136,0.12); transition:all .25s; }
+  .char-card:hover { box-shadow:0 6px 24px rgba(74,124,89,0.14); transform:translateY(-4px); }
+  .char-visual { height:220px; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden; }
+  .char-visual .num { position:absolute; top:12px; left:12px; width:32px; height:32px; border-radius:50%; background:var(--mg); color:#fff; font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .char-body { padding:20px; }
+  .char-body h3 { font-size:17px; color:var(--mg-dark); margin-bottom:6px; }
+  .char-tags { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; }
+  .tag { font-size:11px; padding:3px 10px; border-radius:12px; background:var(--mg-light); color:var(--mg-text); font-weight:500; }
+  .tag.coral { background:#FDF0ED; color:#C4705D; }
+  .tag.blue { background:#EEF3F8; color:#5A82A0; }
+  .tag.gold { background:#FBF6ED; color:#A68B5D; }
+  .tag.purple { background:#F3EEF8; color:#7B5FA0; }
+  .char-body p { font-size:13px; color:var(--muted); line-height:1.65; margin-bottom:10px; }
+  .char-specs { background:var(--cream); border-radius:var(--radius-sm); padding:14px; margin-top:10px; }
+  .spec-row { display:flex; justify-content:space-between; font-size:12px; padding:4px 0; border-bottom:1px dashed rgba(124,179,136,0.15); }
+  .spec-row:last-child { border:none; }
+  .spec-label { color:var(--muted); }
+  .spec-val { color:var(--mg-dark); font-weight:500; }
+  .scenes { margin-top:12px; }
+  .scene-pill { display:inline-block; font-size:11px; padding:4px 12px; border-radius:14px; background:rgba(124,179,136,0.08); color:var(--mg-text); margin:2px 4px 2px 0; }
+
+  /* ===== Visual placeholder for each char ===== */
+  .cv-hanfu { background:linear-gradient(135deg,#FDF6EC,#F5E6D3); }
+  .cv-street { background:linear-gradient(135deg,#E8EEF4,#DCE4EC); }
+  .cv-business { background:linear-gradient(135deg,#F0F0F0,#E0E4E8); }
+  .cv-sport { background:linear-gradient(135deg,#E8F5EE,#D4EBDD); }
+  .cv-ethnic { background:linear-gradient(135deg,#F5EDE8,#EDDDD0); }
+  .cv-scifi { background:linear-gradient(135deg,#EEF0F8,#DDE0EC); }
+  .cv-walk { background:linear-gradient(135deg,#F2F8EF,#E0ECD8); }
+  .cv-run { background:linear-gradient(135deg,#F0F2F5,#E0E4EA); }
+  .cv-jump { background:linear-gradient(135deg,#FFF5EE,#F5E0D0); }
+  .cv-sit { background:linear-gradient(135deg,#F0F5F0,#DDE8DE); }
+  .cv-wave { background:linear-gradient(135deg,#F5F0EE,#EDE4DE); }
+  .cv-heart { background:linear-gradient(135deg,#FDF0F5,#F5DDE8); }
+  .cv-smile { background:linear-gradient(135deg,#F0F8F0,#D8EAD8); }
+  .cv-surprise { background:linear-gradient(135deg,#FFF8E8,#F5ECC8); }
+  .cv-wink { background:linear-gradient(135deg,#F5F0F8,#E8DCF0); }
+  .cv-serious { background:linear-gradient(135deg,#EEF0F2,#D8DCDF); }
+
+  /* Simple SVG avatar in each card */
+  .avatar-svg { width:140px; height:140px; }
+
+  /* ===== Feature Section ===== */
+  .feature-box { background:#fff; border-radius:var(--radius); padding:36px; box-shadow:var(--shadow); border:1px solid rgba(124,179,136,0.12); margin-top:24px; }
+  .feature-box h3 { font-size:18px; color:var(--mg-dark); margin-bottom:16px; }
+  .flow-steps { display:flex; flex-direction:column; gap:16px; margin-top:20px; }
+  .flow-step { display:flex; gap:16px; align-items:flex-start; }
+  .step-num { min-width:36px; height:36px; border-radius:50%; background:var(--mg); color:#fff; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .step-content h4 { font-size:15px; color:var(--charcoal); margin-bottom:4px; }
+  .step-content p { font-size:13px; color:var(--muted); }
+  .flow-line { width:2px; height:20px; background:var(--mg-mid); margin-left:17px; }
+
+  /* ===== Matrix Table ===== */
+  .matrix-table { width:100%; border-collapse:collapse; margin-top:20px; font-size:13px; }
+  .matrix-table th { background:var(--mg-light); color:var(--mg-dark); padding:12px 14px; text-align:left; font-weight:600; border-bottom:2px solid var(--mg); }
+  .matrix-table td { padding:11px 14px; border-bottom:1px solid rgba(124,179,136,0.12); vertical-align:top; }
+  .matrix-table tr:hover td { background:rgba(124,179,136,0.04); }
+
+  /* ===== Footer ===== */
+  .footer { text-align:center; padding:40px 24px; color:var(--muted); font-size:13px; border-top:1px solid rgba(124,179,136,0.12); margin-top:40px; }
+
+  /* ===== Color swatch ===== */
+  .swatch-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .swatch { width:28px; height:28px; border-radius:6px; border:1px solid rgba(0,0,0,0.08); }
+
+  @media(max-width:640px) {
+    .char-grid { grid-template-columns:1fr; }
+    .dna-grid { grid-template-columns:1fr; }
+    .hero { padding:40px 16px 32px; }
+    .section { padding:32px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== HERO ==================== -->
+<div class="hero">
+  <div class="hero-badge">IP CHARACTER DESIGN SYSTEM</div>
+  <h1>绿老头 系列插画方案</h1>
+  <p>以「绿老头」为核心 IP 形象，打造覆盖多场景、多风格、多情绪的完整视觉体系，适用于表情包、宣传海报、文创周边、品牌联名等多元应用场景。</p>
+  <div class="ref-img-wrap">
+    <img src="./green-old-man-ref.png" alt="绿老头参考形象" onerror="this.style.display='none';this.parentElement.innerHTML='<div style=\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--mg-light);font-size:14px;color:var(--mg-text)\'>参考图</div>'">
+  </div>
+</div>
+
+<!-- ==================== SECTION 1: IP DNA ==================== -->
+<div class="section">
+  <h2 class="section-title">IP 核心视觉基因（Visual DNA）</h2>
+  <p class="section-desc">所有造型变体必须严格遵循以下核心特征，确保品牌辨识度与一致性。</p>
+  <div class="dna-grid">
+    <div class="dna-card">
+      <div class="dna-icon">🎨</div>
+      <h3>色彩体系</h3>
+      <p><b>主色：</b>抹茶绿 #7CB388（毛衣/服饰基调）<br><b>辅色：</b>银白 #E8E4E0（头发）、暖肤 #F5D5B8（面部）、炭黑 #2C2C2C（眼镜框）<br><b>点缀：</b>珊瑚粉 / 暖金 / 雾蓝（按场景切换）<br>
+      <div class="swatch-row"><div class="swatch" style="background:#7CB388"></div><div class="swatch" style="background:#E8E4E0"></div><div class="swatch" style="background:#F5D5B8"></div><div class="swatch" style="background:#2C2C2C"></div></div></p>
+    </div>
+    <div class="dna-card">
+      <div class="dna-icon">👤</div>
+      <h3>面部特征</h3>
+      <p>圆润 Q 版脸型（头身比约 1:1.5）、大耳朵微凸、黑色粗圆框眼镜、短圆鼻头、温和唇形。眉毛为银白色弧线，随表情变化可抬/皱。</p>
+    </div>
+    <div class="dna-card">
+      <div class="dna-icon">💇</div>
+      <h3>发型规范</h3>
+      <p>银白色向后梳理波浪卷发，发量蓬松饱满，两侧自然垂落至耳际。发型在不同造型中保持轮廓一致，仅做配饰变化（发簪/帽子/头盔）。</p>
+    </div>
+    <div class="dna-card">
+      <div class="dna-icon">✨</div>
+      <h3>渲染风格</h3>
+      <p>3D 卡通渲染（Clay/Pixar 风格），柔和漫反射光照，哑光材质为主，边缘无描线。整体质感温暖亲切，避免冷硬科技感。</p>
+    </div>
+    <div class="dna-card">
+      <div class="dna-icon">📐</div>
+      <h3>比例规范</h3>
+      <p>Q 版二头身~三头身：头部占整体 45%-50%，躯干圆润紧凑，四肢短粗可爱。手部为简化圆形+椭圆组合。</p>
+    </div>
+    <div class="dna-card">
+      <div class="dna-icon">😊</div>
+      <h3>表情基线</h3>
+      <p>默认状态为「温和微笑」——嘴角上扬 15°，眼睑放松，脸颊微红。这是所有变体的情感锚点，极端情绪也需保留一丝温和底色。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== SECTION 2: 12 造型方案 ==================== -->
+<div class="section" id="designs">
+  <h2 class="section-title">十二造型设计方案</h2>
+  <p class="section-desc">从服饰风格、动态姿态、情绪表达三个维度展开，共 12 款独立造型。每款均提供完整规格说明与应用场景建议。</p>
+
+  <div class="char-grid">
+
+    <!-- ========== #01 古风汉服 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-hanfu">
+        <span class="num">01</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Body - Hanfu robe -->
+          <ellipse cx="60" cy="98" rx="34" ry="18" fill="#7CB388"/>
+          <path d="M30 70 Q60 62 90 70 L95 100 Q60 108 25 100Z" fill="#6BA077"/>
+          <path d="M35 70 L60 78 L85 70" stroke="#5A8A66" stroke-width="1.5" fill="none"/>
+          <!-- Collar cross -->
+          <path d="M44 70 L60 82 L76 70" stroke="#E8D4B8" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="60" cy="46" r="26" fill="#F5D5B8"/>
+          <!-- Hair -->
+          <path d="M36 38 Q34 22 52 18 Q60 16 68 18 Q86 22 84 38 Q88 44 84 50 Q80 36 60 34 Q40 36 36 50 Q32 44 36 38Z" fill="#E8E4E0"/>
+          <path d="M34 40 Q30 48 33 54" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M86 40 Q90 48 87 54" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Ears -->
+          <ellipse cx="33" cy="50" rx="6" ry="8" fill="#E8C4A8"/>
+          <ellipse cx="87" cy="50" rx="6" ry="8" fill="#E8C4A8"/>
+          <!-- Glasses -->
+          <rect x="40" y="43" width="17" height="14" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="63" y="43" width="17" height="14" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="57" y1="49" x2="63" y2="49" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Eyes -->
+          <circle cx="48.5" cy="50" r="3" fill="#2C2C2C"/><circle cx="71.5" cy="50" r="3" fill="#2C2C2C"/>
+          <circle cx="49.5" cy="49" r="1" fill="#fff"/><circle cx="72.5" cy="49" r="1" fill="#fff"/>
+          <!-- Nose & Smile -->
+          <ellipse cx="60" cy="56" rx="3" ry="2.5" fill="#E8B090"/>
+          <path d="M53 62 Q60 67 67 62" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Eyebrows -->
+          <path d="M42 41 Q48 39 53 41" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M67 41 Q72 39 78 41" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Hairpin -->
+          <line x1="56" y1="20" x2="64" y2="16" stroke="#D4B896" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="65" cy="15" r="3" fill="#E8A598"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>古风雅韵 · 汉服书生</h3>
+        <div class="char-tags"><span class="tag gold">古风汉服</span><span class="tag">静坐沉思</span><span class="tag">微笑</span></div>
+        <p>身着交领右衽宽袖襦裙，抹茶绿为底色搭配米白滚边与暗纹祥云刺绣。腰间系玉带，发间插一支翡翠发簪。双手拢袖于腹前，微微颔首，神态儒雅谦和。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">交领襦裙 + 大袖衫</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 米白 #F5F0E8 / 翡翠绿 #50A070</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">正坐拱手，上身微倾 15°</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">竹林庭院、案前读书、月下独酌</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">眉目舒展，嘴角含笑，眼神睿智温和</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">国风海报</span><span class="scene-pill">文创礼盒</span><span class="scene-pill">节气贺卡</span><span class="scene-pill">书法/国学 App</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #02 街头潮流 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-street">
+        <span class="num">02</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Oversized hoodie body -->
+          <path d="M28 68 Q60 58 92 68 L98 102 Q60 112 22 102Z" fill="#7CB388"/>
+          <path d="M28 68 L60 75 L92 68" stroke="#6BA077" stroke-width="1.5" fill="none"/>
+          <!-- Hoodie pocket -->
+          <rect x="42" y="82" width="36" height="14" rx="3" fill="none" stroke="#6BA077" stroke-width="1"/>
+          <!-- Hood strings -->
+          <line x1="52" y1="68" x2="50" y2="78" stroke="#E8E4E0" stroke-width="1.5"/>
+          <line x1="68" y1="68" x2="70" y2="78" stroke="#E8E4E0" stroke-width="1.5"/>
+          <!-- Cap (backward baseball cap) -->
+          <ellipse cx="60" cy="26" rx="28" ry="12" fill="#2C2C2C"/>
+          <path d="M32 26 Q60 8 88 26" fill="#2C2C2C"/>
+          <path d="M32 26 Q28 30 26 34" stroke="#2C2C2C" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <!-- Head under cap -->
+          <circle cx="60" cy="42" r="22" fill="#F5D5B8"/>
+          <!-- Hair peeking out -->
+          <path d="M38 34 Q36 26 48 24 Q60 22 72 24 Q84 26 82 34" fill="#E8E4E0"/>
+          <!-- Ears -->
+          <ellipse cx="37" cy="46" rx="5" ry="7" fill="#E8C4A8"/>
+          <ellipse cx="83" cy="46" rx="5" ry="7" fill="#E8C4A8"/>
+          <!-- Glasses -->
+          <rect x="43" y="40" width="15" height="12" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="62" y="40" width="15" height="12" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="58" y1="46" x2="62" y2="46" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Eyes -->
+          <circle cx="50.5" cy="46" r="2.5" fill="#2C2C2C"/><circle cx="69.5" cy="46" r="2.5" fill="#2C2C2C"/>
+          <circle cx="51.3" cy="45.2" r="0.8" fill="#fff"/><circle cx="70.3" cy="45.2" r="0.8" fill="#fff"/>
+          <!-- Winking eye (left eye closed as wink) -->
+          <path d="M47 46 Q50.5 44 54 46" stroke="#2C2C2C" stroke-width="1.5" fill="none"/>
+          <circle cx="69.5" cy="46" r="2.5" fill="#2C2C2C"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="51" rx="2.5" ry="2" fill="#E8B090"/>
+          <!-- Smirk smile -->
+          <path d="M54 57 Q60 60 66 56" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Eyebrows - one raised (cool) -->
+          <path d="M44 37 Q50 35 55 38" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M65 36 Q70 35 76 38" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Chain necklace -->
+          <path d="M46 66 Q60 70 74 66" stroke="#D4B896" stroke-width="1.5" fill="none" stroke-dasharray="3,2"/>
+          <!-- Sneaker hint -->
+          <ellipse cx="42" cy="108" rx="10" ry="5" fill="#E8E4E0"/>
+          <ellipse cx="78" cy="108" rx="10" ry="5" fill="#E8E4E0"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>街头潮范 · 滑板少年</h3>
+        <div class="char-tags"><span class="tag blue">现代街头</span><span class="tag coral">俏皮眨眼</span><span class="tag">比心</span></div>
+        <p>Oversize 抹茶绿卫衣 + 反戴黑棒球帽 + 金色细链项链 + 宽松工装裤 + 厚底老爹鞋。单脚踩滑板，身体重心后仰，一手插兜一手比出剪刀手/比心手势。左眼俏皮眨动，嘴角歪着坏笑。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">Oversize 卫衣 + 工装裤 + 老爹鞋</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 黑 #2C2C2C / 金链 #D4B896</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">滑板站姿，重心后倾，单手比心</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">城市涂鸦墙、滑板公园、霓虹街区夜景</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">单眼眨眼 wink，嘴角一侧上扬，自信俏皮</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">潮流联名</span><span class="scene-pill">年轻化营销</span><span class="scene-pill">表情包</span><span class="scene-pill">T恤印花</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #03 职场精英 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-business">
+        <span class="num">03</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Suit jacket -->
+          <path d="M26 66 Q60 56 94 66 L98 104 Q60 114 22 104Z" fill="#4A7C59"/>
+          <path d="M26 66 L60 74 L94 66" stroke="#3D6A4A" stroke-width="1.5" fill="none"/>
+          <!-- Shirt collar -->
+          <path d="M46 66 L60 74 L74 66" stroke="#FFF" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <!-- Tie -->
+          <path d="M57 73 L60 95 L63 73Z" fill="#7CB388"/>
+          <!-- Lapel lines -->
+          <path d="M34 66 L46 78" stroke="#3D6A4A" stroke-width="1" fill="none"/>
+          <path d="M86 66 L74 78" stroke="#3D6A4A" stroke-width="1" fill="none"/>
+          <!-- Pocket square -->
+          <rect x="76" y="80" width="10" height="3" rx="1" fill="#E8A598" transform="rotate(-5 81 81)"/>
+          <!-- Head -->
+          <circle cx="60" cy="44" r="25" fill="#F5D5B8"/>
+          <!-- Neat hair -->
+          <path d="M36 36 Q34 22 52 18 Q60 16 68 18 Q86 22 84 36 Q86 42 83 46 Q80 34 60 32 Q40 34 37 46 Q34 42 36 36Z" fill="#E8E4E0"/>
+          <!-- Ears -->
+          <ellipse cx="34" cy="47" rx="5.5" ry="7.5" fill="#E8C4A8"/>
+          <ellipse cx="86" cy="47" rx="5.5" ry="7.5" fill="#E8C4A8"/>
+          <!-- Glasses -->
+          <rect x="40" y="41" width="16" height="13" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="64" y="41" width="16" height="13" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="56" y1="47.5" x2="64" y2="47.5" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Eyes - focused serious -->
+          <circle cx="48" cy="47.5" r="2.8" fill="#2C2C2C"/><circle cx="72" cy="47.5" r="2.8" fill="#2C2C2C"/>
+          <circle cx="48.8" cy="46.7" r="1" fill="#fff"/><circle cx="72.8" cy="46.7" r="1" fill="#fff"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="53" rx="2.8" ry="2.2" fill="#E8B090"/>
+          <!-- Confident closed smile -->
+          <path d="M54 60 Q60 63 66 60" stroke="#C49078" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <!-- Serious eyebrows -->
+          <path d="M42 39 Q48 37.5 54 39.5" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M66 39.5 Q72 37.5 78 39" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>职场精英 · 商务绅士</h3>
+        <div class="char-tags"><span class="tag">职业正装</span><span class="tag blue">严肃专注</span><span class="tag">挥手致意</span></div>
+        <p>深抹茶绿修身西装套装，内搭白色衬衫 + 抹茶绿领带，胸前口袋露出一角珊瑚粉色巾。发型整齐油亮，眼镜镜片微微反光。站立姿态挺拔，一手轻抬挥手致意，神情自信从容。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">修身西装三件套 + 领带 + 口袋巾</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">深绿西装 #4A7C59 / 白衬衫 #FFF / 抹茶领带 #7CB388 / 珊瑚口袋巾 #E8A598</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">挺立站姿，单手挥礼，肩部打开</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">现代办公室落地窗前、商务会议厅、签约仪式现场</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">目光坚定有神，嘴角内敛自信弧度，眉毛平直不皱</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">企业品牌</span><span class="scene-pill">商务 PPT</span><span class="scene-pill">职业培训</span><span class="scene-pill">领英头像</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #04 运动休闲 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-sport">
+        <span class="num">04</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Running pose - dynamic legs -->
+          <!-- Torso - athletic tee -->
+          <path d="M32 64 Q60 56 88 64 L92 96 Q60 106 28 96Z" fill="#7CB388"/>
+          <!-- Tee stripe -->
+          <rect x="38" y="72" width="44" height="4" rx="2" fill="#A8D5B2"/>
+          <!-- Left leg forward -->
+          <path d="M38 96 L30 110" stroke="#5A8A66" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="29" cy="113" rx="7" ry="4" fill="#E8E4E0"/>
+          <!-- Right leg back -->
+          <path d="M82 96 L92 106" stroke="#5A8A66" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="94" cy="109" rx="7" ry="4" fill="#E8E4E0"/>
+          <!-- Arms running -->
+          <path d="M32 68 L20 82" stroke="#F5D5B8" stroke-width="7" stroke-linecap="round"/>
+          <path d="M88 68 L100 78" stroke="#F5D5B8" stroke-width="7" stroke-linecap="round"/>
+          <!-- Sweat drops -->
+          <ellipse cx="26" cy="38" rx="2" ry="3" fill="#9BB8D0" opacity="0.7"/>
+          <ellipse cx="94" cy="42" rx="2" ry="3" fill="#9BB8D0" opacity="0.7"/>
+          <!-- Head tilted forward from motion -->
+          <circle cx="60" cy="42" r="24" fill="#F5D5B8"/>
+          <!-- Messy hair with motion -->
+          <path d="M36 34 Q32 18 52 15 Q60 13 68 15 Q88 18 84 34 Q88 34 85 38 L86 30 Q88 20 80 18 Q60 14 40 18 Q32 22 34 34 Z" fill="#E8E4E0"/>
+          <!-- Ears -->
+          <ellipse cx="35" cy="44" rx="5" ry="7" fill="#E8C4A8"/>
+          <ellipse cx="85" cy="44" rx="5" ry="7" fill="#E8C4A8"/>
+          <!-- Sports glasses -->
+          <rect x="41" y="39" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="1.8" fill="none"/>
+          <rect x="64" y="39" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="1.8" fill="none"/>
+          <line x1="56" y1="45" x2="64" y2="45" stroke="#2C2C2C" stroke-width="1.8"/>
+          <!-- Determined eyes -->
+          <circle cx="48.5" cy="45" r="2.5" fill="#2C2C2C"/><circle cx="71.5" cy="45" r="2.5" fill="#2C2C2C"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="50" rx="2.5" ry="2" fill="#E8B090"/>
+          <!-- Open mouth breathing -->
+          <ellipse cx="60" cy="57" rx="4" ry="3" fill="#C49078"/>
+          <!-- Determined brows -->
+          <path d="M43 37 Q48 35 54 38" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M66 38 Q72 35 77 37" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Headband -->
+          <path d="M36 32 Q60 28 84 32" stroke="#E8A598" stroke-width="4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>运动达人 · 晨跑健将</h3>
+        <div class="char-tags"><span class="tag">运动休闲</span><span class="tag">奔跑</span><span class="tag">坚毅专注</span></div>
+        <p>速干抹茶绿运动 T 恤（胸前一条反光条）+ 灰色运动短裤 + 跑步鞋 + 珊瑚红运动发带。晨跑中的动态抓拍：双腿交替迈开，双臂有力摆动，额头两滴汗珠，嘴巴微喘但眼神坚定。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">速干运动 T 恤 + 短裤 + 发带 + 跑鞋</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 浅灰 #E0E4E8 / 珊瑚红 #E8A598</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">跑步动态，前倾 15°，手臂摆动</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">清晨公园跑道、城市滨江步道、马拉松赛道</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">咬牙坚持的眼神，嘴巴微张呼吸，汗珠点缀</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">运动品牌联名</span><span class="scene-pill">健康类 App</span><span class="scene-pill">马拉松活动</span><span class="scene-pill">健身激励海报</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #05 民族服饰 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-ethnic">
+        <span class="num">05</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ethnic robe - Tibetan/Mongolian inspired -->
+          <path d="M26 66 Q60 56 94 66 L98 104 Q60 114 22 104Z" fill="#7CB388"/>
+          <!-- Decorative border at hem -->
+          <rect x="24" y="96" width="72" height="6" fill="#D4B896"/>
+          <rect x="24" y="96" width="72" height="2" fill="#E8A598"/>
+          <!-- Collar with pattern -->
+          <path d="M44 66 L60 76 L76 66" stroke="#D4B896" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Pattern dots on chest -->
+          <circle cx="52" cy="82" r="2" fill="#D4B896"/><circle cx="60" cy="82" r="2" fill="#D4B896"/><circle cx="68" cy="82" r="2" fill="#D4B896"/>
+          <circle cx="56" cy="90" r="2" fill="#E8A598"/><circle cx="64" cy="90" r="2" fill="#E8A598"/>
+          <!-- Head -->
+          <circle cx="60" cy="44" r="25" fill="#F5D5B8"/>
+          <!-- Hair with ethnic headpiece feel -->
+          <path d="M36 36 Q34 20 52 17 Q60 15 68 17 Q86 20 84 36 Q88 42 84 48 Q80 34 60 32 Q40 34 36 48 Q32 42 36 36Z" fill="#E8E4E0"/>
+          <!-- Fur-trimmed hat hint -->
+          <path d="M34 28 Q60 14 86 28" stroke="#D0CCC8" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M34 28 Q60 18 86 28" fill="none" stroke="#E8E4E0" stroke-width="6" opacity="0.5"/>
+          <!-- Ears -->
+          <ellipse cx="34" cy="47" rx="5.5" ry="7.5" fill="#E8C4A8"/>
+          <ellipse cx="86" cy="47" rx="5.5" ry="7.5" fill="#E8C4A8"/>
+          <!-- Glasses with rounder frame -->
+          <circle cx="48" cy="47" r="8" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <circle cx="72" cy="47" r="8" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="56" y1="47" x2="64" y2="47" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Warm eyes -->
+          <circle cx="48" cy="47" r="2.5" fill="#2C2C2C"/><circle cx="72" cy="47" r="2.5" fill="#2C2C2C"/>
+          <circle cx="48.8" cy="46.2" r="1" fill="#fff"/><circle cx="72.8" cy="46.2" r="1" fill="#fff"/>
+          <!-- Rosy cheeks (high altitude!) -->
+          <circle cx="40" cy="53" r="4" fill="#E8A598" opacity="0.35"/>
+          <circle cx="80" cy="53" r="4" fill="#E8A598" opacity="0.35"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="52" rx="2.8" ry="2.2" fill="#E8B090"/>
+          <!-- Big warm smile -->
+          <path d="M52 59 Q60 66 68 59" stroke="#C49078" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Happy eyebrows -->
+          <path d="M42 40 Q48 38 54 41" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M66 41 Q72 38 78 40" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Prayer bead necklace -->
+          <circle cx="46" cy="68" r="2.5" fill="#D4B896"/><circle cx="52" cy="70" r="2.5" fill="#D4B896"/>
+          <circle cx="60" cy="71" r="2.5" fill="#D4B896"/><circle cx="68" cy="70" r="2.5" fill="#D4B896"/><circle cx="74" cy="68" r="2.5" fill="#D4B896"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>民族风情 · 高原行者</h3>
+        <div class="char-tags"><span class="tag gold">民族服饰</span><span class="tag">行走</span><span class="tag">灿烂微笑</span></div>
+        <p>藏式/蒙式风格的抹茶绿长袍，衣缘饰以金色织锦边与珊瑚红几何纹样。头戴毛边毡帽，颈挂木质念珠。缓步行走在高原草甸背景中，双颊因高海拔泛起健康红晕，笑容灿烂纯真如高原阳光。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">藏式长袍 + 毛边帽 + 念珠项链</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 金色织锦 #D4B896 / 珊瑚纹 #E8A598</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">悠然行走，步伐舒缓，双手自然摆动</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">高原草甸、经幡飘扬、雪山背景、蓝天白云</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">灿烂大笑露齿，眼角弯成月牙，高原红晕脸颊</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">文旅推广</span><span class="scene-pill">民族节庆</span><span class="scene-pill">公益环保</span><span class="scene-pill">特色纪念品</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #06 科幻未来 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-scifi">
+        <span class="num">06</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Futuristic suit body -->
+          <path d="M28 64 Q60 54 92 64 L96 104 Q60 114 24 104Z" fill="#5A8A66"/>
+          <!-- Glow strips on suit -->
+          <rect x="36" y="68" width="3" height="30" rx="1.5" fill="#9BB8D0" opacity="0.8"/>
+          <rect x="81" y="68" width="3" height="30" rx="1.5" fill="#9BB8D0" opacity="0.8"/>
+          <!-- Chest panel -->
+          <rect x="46" y="74" width="28" height="18" rx="4" fill="#3D6A4A" stroke="#7CB388" stroke-width="1"/>
+          <circle cx="53" cy="83" r="3" fill="#9BB8D0"/><circle cx="67" cy="83" r="3" fill="#7CB388"/>
+          <!-- Helmet visor area -->
+          <ellipse cx="60" cy="40" rx="28" ry="26" fill="#3D6A4A"/>
+          <ellipse cx="60" cy="42" rx="24" ry="20" fill="#1a3a28"/>
+          <!-- Visor reflection -->
+          <path d="M42 32 Q50 28 60 30 Q55 34 44 36Z" fill="rgba(155,184,208,0.2)"/>
+          <!-- Face visible through visor -->
+          <circle cx="60" cy="46" r="20" fill="#F5D5B8" opacity="0.95"/>
+          <!-- Hair inside helmet -->
+          <path d="M40 36 Q38 24 54 21 Q60 19 66 21 Q82 24 80 36" fill="#E8E4E0"/>
+          <!-- Glasses over face -->
+          <rect x="46" y="43" width="13" height="10" rx="3" stroke="#9BB8D0" stroke-width="1.5" fill="none"/>
+          <rect x="61" y="43" width="13" height="10" rx="3" stroke="#9BB8D0" stroke-width="1.5" fill="none"/>
+          <line x1="59" y1="48" x2="61" y2="48" stroke="#9BB8D0" stroke-width="1.5"/>
+          <!-- Surprised/futuristic eyes -->
+          <circle cx="52.5" cy="48" r="2.8" fill="#2C2C2C"/><circle cx="67.5" cy="48" r="2.8" fill="#2C2C2C"/>
+          <circle cx="52.5" cy="47.2" r="1.2" fill="#fff"/><circle cx="67.5" cy="47.2" r="1.2" fill="#fff"/>
+          <!-- Surprised open mouth -->
+          <ellipse cx="60" cy="57" rx="4" ry="5" fill="#C49078"/>
+          <!-- Raised eyebrows (surprised) -->
+          <path d="M44 40 Q48 37 54 40" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M66 40 Q72 37 76 40" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Antenna/helmet detail -->
+          <line x1="60" y1="16" x2="60" y2="8" stroke="#7CB388" stroke-width="2.5" stroke-linecap="round"/>
+          <circle cx="60" cy="7" r="3" fill="#9BB8D0"/>
+          <!-- Gloved hands -->
+          <circle cx="24" cy="84" r="8" fill="#5A8A66" stroke="#7CB388" stroke-width="1"/>
+          <circle cx="96" cy="84" r="8" fill="#5A8A66" stroke="#7CB388" stroke-width="1"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>科幻未来 · 太空探险家</h3>
+        <div class="char-tags"><span class="tag purple">科幻未来</span><span class="tag blue">惊讶探索</span><span class="tag">跳跃</span></div>
+        <p>深抹茶绿宇航服/太空舱服，带有发光蓝色线条装饰与 HUD 胸前面板。透明面罩下露出熟悉的圆脸与眼镜，头顶一根小天线闪烁蓝光。低重力环境下轻盈跃起的姿态，双眼圆睁充满惊奇地望向星空。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">未来宇航服 + 透明面罩头盔 + 发光装饰条</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">深绿 #5A8A66 / 科技蓝 #9BB8D0 / HUD 绿光 #7CB388</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">低重力跳跃，四肢舒展，失重漂浮感</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">太空舱内部、星球表面、星河背景、全息投影界面</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">眼睛睁大惊讶，嘴巴微张，眉毛高高扬起</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">科技产品</span><span class="scene-pill">航天科普</span><span class="scene-pill">游戏联动</span><span class="scene-pill">未来主题展</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #07 行走日常 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-walk">
+        <span class="num">07</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Walking body - classic green sweater -->
+          <path d="M32 64 Q60 56 88 64 L92 100 Q60 110 28 100Z" fill="#7CB388"/>
+          <!-- Sweater texture lines -->
+          <line x1="36" y1="72" x2="84" y2="72" stroke="#6BA077" stroke-width="0.5" opacity="0.5"/>
+          <line x1="35" y1="80" x2="85" y2="80" stroke="#6BA077" stroke-width="0.5" opacity="0.5"/>
+          <line x1="34" y1="88" x2="86" y2="88" stroke="#6BA077" stroke-width="0.5" opacity="0.5"/>
+          <!-- Walking legs -->
+          <path d="M40 100 L34 112" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <path d="M80 100 L86 110" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="33" cy="115" rx="7" ry="4" fill="#4A7C59"/>
+          <ellipse cx="88" cy="113" rx="7" ry="4" fill="#4A7C59"/>
+          <!-- Arms swinging naturally -->
+          <path d="M32 68 L22 82" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M88 68 L98 80" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Head slightly bobbing -->
+          <circle cx="60" cy="42" r="24" fill="#F5D5B8"/>
+          <!-- Classic hair -->
+          <path d="M36 34 Q34 20 52 17 Q60 15 68 17 Q86 20 84 34 Q88 40 84 46 Q80 32 60 30 Q40 32 36 46 Q32 40 36 34Z" fill="#E8E4E0"/>
+          <path d="M34 36 Q30 46 33 52" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M86 36 Q90 46 87 52" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Ears -->
+          <ellipse cx="35" cy="46" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <ellipse cx="85" cy="46" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <!-- Classic glasses -->
+          <rect x="41" y="40" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="64" y="40" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="56" y1="46" x2="64" y2="46" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Gentle happy eyes -->
+          <circle cx="48.5" cy="46" r="2.5" fill="#2C2C2C"/><circle cx="71.5" cy="46" r="2.5" fill="#2C2C2C"/>
+          <circle cx="49.3" cy="45.2" r="1" fill="#fff"/><circle cx="72.3" cy="45.2" r="1" fill="#fff"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="51" rx="2.5" ry="2" fill="#E8B090"/>
+          <!-- Contented gentle smile -->
+          <path d="M54 57 Q60 62 66 57" stroke="#C49078" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <!-- Relaxed eyebrows -->
+          <path d="M43 38 Q48 36.5 54 39" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M66 39 Q72 36.5 77 38" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>日常漫步 · 温暖陪伴</h3>
+        <div class="char-tags"><span class="tag">经典针织衫</span><span class="tag">悠闲行走</span><span class="tag">恬淡微笑</span></div>
+        <p>回归经典造型——标志性的抹茶绿针织毛衣，搭配深绿色休闲裤与舒适布鞋。在阳光明媚的街道上悠闲散步，双手自然摆动，步伐从容不迫。这是最接近原始参考图的「默认」形态，传递日常的温暖与安心感。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">经典抹茶绿针织毛衣 + 休闲长裤 + 布鞋</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 深绿 #4A7C59 / 肤色 #F5D5B8</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">悠闲散步，步幅适中，身体轻微摇摆</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">阳光街道、社区公园、书店门口、咖啡馆外</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">恬淡满足的微笑，眼神柔和放空，享受当下</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">App 默认形象</span><span class="scene-pill">日常表情包</span><span class="scene-pill">品牌 Logo</span><span class="scene-pill">引导页</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #08 奔跑冲刺 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-run">
+        <span class="num">08</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sprinting body leaning forward -->
+          <g transform="rotate(12 60 80)">
+            <path d="M30 62 Q60 52 90 62 L94 100 Q60 110 26 100Z" fill="#7CB388"/>
+            <!-- Speed lines behind -->
+            <line x1="16" y1="70" x2="6" y2="70" stroke="#9BB8D0" stroke-width="1.5" opacity="0.5"/>
+            <line x1="18" y1="82" x2="4" y2="82" stroke="#9BB8D0" stroke-width="1.5" opacity="0.4"/>
+            <line x1="20" y1="94" x2="8" y2="94" stroke="#9BB8D0" stroke-width="1.5" opacity="0.3"/>
+          </g>
+          <!-- Sprinting legs extended -->
+          <path d="M36 100 L22 114" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <path d="M84 100 L96 108" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="20" cy="117" rx="8" ry="4" fill="#4A7C59"/>
+          <ellipse cx="99" cy="111" rx="8" ry="4" fill="#4A7C59"/>
+          <!-- Arms pumping hard -->
+          <path d="M30 66 L14 78" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M90 66 L104 74" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Head down, determined -->
+          <circle cx="60" cy="38" r="23" fill="#F5D5B8"/>
+          <!-- Wind-blown hair -->
+          <path d="M36 30 Q30 16 50 13 Q60 11 70 13 Q90 16 86 30 Q92 30 88 34 L90 22 Q92 12 82 10 Q60 6 38 10 Q28 14 32 30Z" fill="#E8E4E0"/>
+          <!-- Ears pressed back by wind -->
+          <ellipse cx="36" cy="42" rx="5" ry="6" fill="#E8C4A8" transform="rotate(-15 36 42)"/>
+          <ellipse cx="84" cy="42" rx="5" ry="6" fill="#E8C4A8" transform="rotate(15 84 42)"/>
+          <!-- Glasses -->
+          <rect x="42" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="64" y="36" width="14" height="11" rx="3.5" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="56" y1="41.5" x2="64" y2="41.5" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Super focused narrow eyes -->
+          <ellipse cx="49" cy="41.5" rx="3" ry="2.5" fill="#2C2C2C"/>
+          <ellipse cx="71" cy="41.5" rx="3" ry="2.5" fill="#2C2C2C"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="47" rx="2.5" ry="2" fill="#E8B090"/>
+          <!-- Gritted teeth / effort expression -->
+          <path d="M54 54 L60 57 L66 54" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Focused furrowed brow -->
+          <path d="M44 34 Q48 33 53 35.5" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M67 35.5 Q72 33 76 34" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Sweat spray -->
+          <ellipse cx="30" cy="30" rx="2" ry="3" fill="#9BB8D0" opacity="0.6"/>
+          <ellipse cx="92" cy="34" rx="1.5" ry="2.5" fill="#9BB8D0" opacity="0.5"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>全力冲刺 · 目标在前</h3>
+        <div class="char-tags"><span class="tag">运动装</span><span class="tag">奔跑冲刺</span><span class="tag">严肃专注</span></div>
+        <p>经典绿毛衣版冲刺姿态——身体大幅前倾（约 25°），双腿全力蹬地前后拉开，双臂剧烈摆动。头发被风吹向后方，耳廓被风压扁，身后速度线强化动感。咬紧牙关全力以赴，眼神锁定前方目标。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">经典针织毛衣（贴身运动版）+ 运动裤 + 跑鞋</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 深绿 #4A7C59 / 速度线蓝 #9BB8D0</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">冲刺跑，前倾 25°，四肢最大幅度摆动</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">终点线前、追逐梦想隐喻、项目冲刺阶段</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">咬牙用力，眼睛眯起聚焦，汗水飞溅</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">激励海报</span><span class="scene-pill">目标管理</span><span class="scene-pill">年终冲刺</span><span class="scene-pill">运动竞技</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #09 跳跃欢呼 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-jump">
+        <span class="num">09</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Jumping body in air -->
+          <path d="M34 62 Q60 54 86 62 L90 96 Q60 106 30 96Z" fill="#7CB388"/>
+          <!-- Legs bent jumping -->
+          <path d="M38 96 L30 86" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <path d="M82 96 L90 86" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="27" cy="83" rx="7" ry="4" fill="#4A7C59" transform="rotate(-20 27 83)"/>
+          <ellipse cx="93" cy="83" rx="7" ry="4" fill="#4A7C59" transform="rotate(20 93 83)"/>
+          <!-- Arms raised high celebrating -->
+          <path d="M36 64 L26 44" stroke="#F5D5B8" stroke-width="7" stroke-linecap="round"/>
+          <path d="M84 64 L94 44" stroke="#F5D5B8" stroke-width="7" stroke-linecap="round"/>
+          <!-- Hands open -->
+          <circle cx="24" cy="41" r="5" fill="#F5D5B8"/>
+          <circle cx="96" cy="41" r="5" fill="#F5D5B8"/>
+          <!-- Motion arcs -->
+          <path d="M14 50 Q24 30 38 42" stroke="#E8A598" stroke-width="1" fill="none" opacity="0.5"/>
+          <path d="M106 50 Q96 30 82 42" stroke="#E8A598" stroke-width="1" fill="none" opacity="0.5"/>
+          <!-- Head tilted up in joy -->
+          <circle cx="60" cy="38" r="24" fill="#F5D5B8"/>
+          <!-- Bouncy hair -->
+          <path d="M34 30 Q32 14 52 11 Q60 9 68 11 Q88 14 86 30 Q90 36 86 42 Q80 28 60 26 Q40 28 34 42 Q30 36 34 30Z" fill="#E8E4E0"/>
+          <!-- Ears -->
+          <ellipse cx="35" cy="42" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <ellipse cx="85" cy="42" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <!-- Glasses bouncing up -->
+          <rect x="41" y="36" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="64" y="36" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="56" y1="42" x2="64" y2="42" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Star-shaped joyful eyes (closed in happiness) -->
+          <path d="M48.5 42 L50 45 L53 43 L51 46 L54 48 L50 47 L48.5 50 L47 47 L43 48 L46 46 L44 43 L47 45Z" fill="#2C2C2C" transform="scale(0.6) translate(32 28)"/>
+          <path d="M71.5 42 L73 45 L76 43 L74 46 L77 48 L73 47 L71.5 50 L70 47 L66 48 L69 46 L67 43 L70 45Z" fill="#2C2C2C" transform="scale(0.6) translate(47 28)"/>
+          <!-- Simplified happy closed eyes -->
+          <path d="M44 42 Q48.5 44 53 42" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M67 42 Q71.5 44 76 42" stroke="#2C2C2C" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="48" rx="2.5" ry="2" fill="#E8B090"/>
+          <!-- Big open laughing mouth -->
+          <path d="M52 54 Q60 64 68 54" stroke="#C49078" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M54 55 Q60 62 66 55Z" fill="#C49078"/>
+          <!-- High happy eyebrows -->
+          <path d="M42 34 Q48 31 55 35" stroke="#D0CCC8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M65 35 Q72 31 78 34" stroke="#D0CCC8" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <!-- Blush -->
+          <circle cx="42" cy="52" r="4" fill="#E8A598" opacity="0.3"/>
+          <circle cx="78" cy="52" r="4" fill="#E8A598" opacity="0.3"/>
+          <!-- Confetti hints -->
+          <circle cx="18" cy="24" r="2" fill="#D4B896"/><circle cx="104" cy="28" r="2" fill="#7CB388"/>
+          <circle cx="12" cy="50" r="1.5" fill="#E8A598"/><circle cx="108" cy="54" r="1.5" fill="#9BB8D0"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>欢呼雀跃 · 成功时刻</h3>
+        <div class="char-tags"><span class="tag coral">跳跃</span><span class="tag coral">惊喜开心</span><span class="tag">庆祝</span></div>
+        <p>双脚离地的欢庆跳跃！双臂高举过头顶张开手掌，双腿蜷曲弹跳姿态，周围散落五彩纸屑碎片。眼睛笑成两道弯弯的月牙（或星星眼），嘴巴大大张开欢笑，脸颊绯红。全身散发着纯粹的喜悦能量。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">经典抹茶绿针织毛衣（宽松弹跳版）</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 红晕 #E8A598 / 彩纸金 #D4B896</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">双脚腾空跳跃，双臂高举，身体舒展</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">成功达成时刻、节日庆典、获奖舞台、烟花夜空</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">眼睛笑成弯月/星星，张大嘴欢笑，红扑扑的脸蛋</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">成功提示</span><span class="scene-pill">节日贺图</span><span class="scene-pill">成就解锁</span><span class="scene-pill">庆祝动画</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #10 静坐沉思 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-sit">
+        <span class="num">10</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sitting crossed-legs body -->
+          <ellipse cx="60" cy="96" rx="30" ry="12" fill="#6BA077"/>
+          <path d="M34 66 Q60 58 86 66 L88 96 Q60 104 32 96Z" fill="#7CB388"/>
+          <!-- Crossed legs hint -->
+          <path d="M40 96 Q60 92 80 96" stroke="#5A8A66" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- Hands resting on knees (meditation pose) -->
+          <circle cx="34" cy="84" r="6" fill="#F5D5B8"/>
+          <circle cx="86" cy="84" r="6" fill="#F5D5B8"/>
+          <!-- Zen circle around -->
+          <circle cx="60" cy="68" r="48" fill="none" stroke="#A8D5B2" stroke-width="0.8" opacity="0.4" stroke-dasharray="4,4"/>
+          <!-- Head calm and centered -->
+          <circle cx="60" cy="44" r="24" fill="#F5D5B8"/>
+          <!-- Serene hair -->
+          <path d="M36 36 Q34 22 52 18 Q60 16 68 18 Q86 22 84 36 Q88 42 84 48 Q80 34 60 32 Q40 34 36 48 Q32 42 36 36Z" fill="#E8E4E0"/>
+          <path d="M34 38 Q30 48 33 54" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M86 38 Q90 48 87 54" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Ears relaxed -->
+          <ellipse cx="35" cy="47" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <ellipse cx="85" cy="47" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <!-- Glasses -->
+          <rect x="41" y="41" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="64" y="41" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="56" y1="47" x2="64" y2="47" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Eyes gently closed (meditating) -->
+          <path d="M44 47 Q48.5 49 53 47" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M67 47 Q71.5 49 76 47" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="52" rx="2.5" ry="2" fill="#E8B090"/>
+          <!-- Subtle peaceful smile -->
+          <path d="M55 58 Q60 61 65 58" stroke="#C49078" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <!-- Very relaxed eyebrows -->
+          <path d="M43 39 Q48.5 38 54 40" stroke="#D0CCC8" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <path d="M66 40 Q71.5 38 77 39" stroke="#D0CCC8" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+          <!-- Thought bubble or zen spark -->
+          <circle cx="90" cy="22" r="3" fill="#A8D5B2" opacity="0.5"/>
+          <circle cx="96" cy="16" r="2" fill="#A8D5B2" opacity="0.4"/>
+          <circle cx="100" cy="12" r="1.2" fill="#A8D5B2" opacity="0.3"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>静坐冥想 · 内观自省</h3>
+        <div class="char-tags"><span class="tag">经典针织衫</span><span class="tag">盘腿静坐</span><span class="tag">平和宁静</span></div>
+        <p>莲花座或散盘而坐，双手轻轻搭在膝盖上，脊背自然挺直但不僵硬。双眼轻闭或半阖，呼吸均匀绵长。头顶浮现小小的思维气泡或禅意光点。周身环绕淡淡的圆形气场线条，传递出沉静、智慧、内在力量充盈的感觉。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">宽松抹茶绿针织毛衣（舒适冥想版）</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 禅意圈 #A8D5B2 / 暖肤 #F5D5B8</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">盘腿打坐，双手覆膝，脊柱正直</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">竹林深处、日式庭院、瑜伽室、静谧书房</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">双眼轻闭，嘴角极浅的平和弧度，眉心舒展无痕</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">冥想/正念 App</span><span class="scene-pill">加载等待页</span><span class="scene-pill">心理健康</span><span class="scene-pill">深度阅读</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #11 挥手致意 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-wave">
+        <span class="num">11</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Standing body -->
+          <path d="M32 64 Q60 56 88 64 L92 102 Q60 112 28 102Z" fill="#7CB388"/>
+          <!-- Legs standing -->
+          <path d="M42 102 L40 114" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <path d="M78 102 L80 114" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="39" cy="117" rx="7" ry="4" fill="#4A7C59"/>
+          <ellipse cx="81" cy="117" rx="7" ry="4" fill="#4A7C59"/>
+          <!-- Left arm at side -->
+          <path d="M32 68 L22 86" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Right arm waving high -->
+          <path d="M88 68 L98 50" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M98 50 L104 38" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Waving hand -->
+          <circle cx="106" cy="35" r="6" fill="#F5D5B8"/>
+          <!-- Motion lines for wave -->
+          <path d="M112 30 Q116 26 114 22" stroke="#D4B896" stroke-width="1" fill="none" opacity="0.5"/>
+          <path d="M110 36 Q115 34 114 30" stroke="#D4B896" stroke-width="1" fill="none" opacity="0.4"/>
+          <!-- Head turned slightly toward viewer -->
+          <circle cx="60" cy="42" r="24" fill="#F5D5B8"/>
+          <!-- Friendly hair -->
+          <path d="M36 34 Q34 20 52 17 Q60 15 68 17 Q86 20 84 34 Q88 40 84 46 Q80 32 60 30 Q40 32 36 46 Q32 40 36 34Z" fill="#E8E4E0"/>
+          <path d="M34 36 Q30 46 33 52" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M86 36 Q90 46 87 52" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Ears -->
+          <ellipse cx="35" cy="46" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <ellipse cx="85" cy="46" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <!-- Glasses -->
+          <rect x="41" y="40" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="64" y="40" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="56" y1="46" x2="64" y2="46" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Warm welcoming eyes -->
+          <circle cx="48.5" cy="46" r="2.5" fill="#2C2C2C"/><circle cx="71.5" cy="46" r="2.5" fill="#2C2C2C"/>
+          <circle cx="49.3" cy="45.2" r="1" fill="#fff"/><circle cx="72.3" cy="45.2" r="1" fill="#fff"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="51" rx="2.5" ry="2" fill="#E8B090"/>
+          <!-- Big friendly smile -->
+          <path d="M52 57 Q60 64 68 57" stroke="#C49078" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Cheerful raised eyebrows -->
+          <path d="M42 38 Q48 35.5 55 39" stroke="#D0CCC8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <path d="M65 39 Q72 35.5 78 38" stroke="#D0CCC8" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <!-- Rosy cheek -->
+          <circle cx="42" cy="53" r="4" fill="#E8A598" opacity="0.25"/>
+          <circle cx="78" cy="53" r="4" fill="#E8A598" opacity="0.25"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>热情招手 · 欢迎到来</h3>
+        <div class="char-tags"><span class="tag gold">经典针织衫</span><span class="tag">挥手致意</span><span class="tag">热情微笑</span></div>
+        <p>经典的绿毛衣造型，站姿端正挺拔。右手高高举起大幅度挥动（甚至能看到挥手产生的动态弧线），左手自然垂在身侧。身体微微转向观众方向，脸上绽放最灿烂的欢迎笑容，眼睛弯成友善的月牙。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">经典抹茶绿针织毛衣 + 休闲裤</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 暖金动态线 #D4B896 / 红晕 #E8A598</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">直立站姿，右手高举挥舞，面向观众</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">家门口迎接、新用户欢迎页、活动签到台</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">大大的欢迎笑容，眼角弯弯，脸颊红润</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">欢迎页</span><span class="scene-pill">新手引导</span><span class="scene-pill">活动邀请函</span><span class="scene-pill">客服入口</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== #12 比心互动 ========== -->
+    <div class="char-card">
+      <div class="char-visual cv-heart">
+        <span class="num">12</span>
+        <svg class="avatar-svg" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <!-- Cute standing body -->
+          <path d="M34 64 Q60 56 86 64 L90 100 Q60 110 30 100Z" fill="#7CB388"/>
+          <!-- Legs cute stance -->
+          <path d="M42 100 L40 112" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <path d="M78 100 L80 112" stroke="#5A8A66" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="39" cy="115" rx="7" ry="4" fill="#4A7C59"/>
+          <ellipse cx="81" cy="115" rx="7" ry="4" fill="#4A7C59"/>
+          <!-- Both arms forming heart shape -->
+          <path d="M34 68 L44 82" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M86 68 L76 82" stroke="#F5D5B8" stroke-width="6.5" stroke-linecap="round"/>
+          <!-- Hands meeting to form heart top -->
+          <circle cx="44" cy="84" r="5.5" fill="#F5D5B8"/>
+          <circle cx="76" cy="84" r="5.5" fill="#F5D5B8"/>
+          <!-- Heart shape formed by arms -->
+          <path d="M44 84 Q60 100 76 84 Q84 76 76 68 Q68 60 60 68 Q52 60 44 68 Q36 76 44 84Z" fill="#E8A598" opacity="0.2" stroke="#E8A598" stroke-width="1.2"/>
+          <!-- Floating hearts around -->
+          <path d="M20 36 Q24 32 28 36 Q32 40 28 44 Q24 48 20 44 Q16 40 20 36Z" fill="#E8A598" opacity="0.6"/>
+          <path d="M100 44 Q103 41 106 44 Q109 47 106 50 Q103 53 100 50 Q97 47 100 44Z" fill="#E8A598" opacity="0.4"/>
+          <path d="M14 64 Q16 62 18 64 Q20 66 18 68 Q16 70 14 68 Q12 66 14 64Z" fill="#E8A598" opacity="0.5"/>
+          <!-- Sparkles -->
+          <circle cx="104" cy="30" r="1.5" fill="#D4B896"/><circle cx="10" cy="50" r="1.5" fill="#D4B896"/>
+          <!-- Head sweet and shy -->
+          <circle cx="60" cy="42" r="24" fill="#F5D5B8"/>
+          <!-- Slightly tilted hair -->
+          <path d="M36 34 Q34 20 52 17 Q60 15 68 17 Q86 20 84 34 Q88 40 84 46 Q80 32 60 30 Q40 32 36 46 Q32 40 36 34Z" fill="#E8E4E0"/>
+          <path d="M34 36 Q30 46 33 52" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <path d="M86 36 Q90 46 87 52" stroke="#D0CCC8" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Ears -->
+          <ellipse cx="35" cy="46" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <ellipse cx="85" cy="46" rx="5.5" ry="7" fill="#E8C4A8"/>
+          <!-- Glasses -->
+          <rect x="41" y="40" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <rect x="64" y="40" width="15" height="12" rx="4" stroke="#2C2C2C" stroke-width="2" fill="none"/>
+          <line x1="56" y1="46" x2="64" y2="46" stroke="#2C2C2C" stroke-width="2"/>
+          <!-- Shy happy eyes - one winking one sparkling -->
+          <path d="M44 46 Q48.5 48 53 46" stroke="#2C2C2C" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <circle cx="71.5" cy="46" r="2.5" fill="#2C2C2C"/>
+          <circle cx="72.3" cy="45.2" r="1" fill="#fff"/>
+          <!-- Shy blush heavy -->
+          <circle cx="40" cy="53" r="5. fill="#E8A598" opacity="0.35"/>
+          <circle cx="80" cy="53" r="5" fill="#E8A598" opacity="0.35"/>
+          <!-- Nose -->
+          <ellipse cx="60" cy="51" rx="2.5" ry="2" fill="#E8B090"/>
+          <!-- Sweet shy smile -->
+          <path d="M55 57 Q60 60 65 57" stroke="#C49078" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          <!-- Shy tilted eyebrows -->
+          <path d="M43 39 Q48 38 54 40" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          <path d="M66 40 Q72 38 77 39" stroke="#D0CCC8" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="char-body">
+        <h3>比心互动 · 甜蜜告白</h3>
+        <div class="char-tags"><span class="tag coral">比心手势</span><span class="tag coral">害羞俏皮</span><span class="tag">爱心氛围</span></div>
+        <p>双手在胸前比出一个爱心形状（手指组成心形轮廓），周围飘浮着大小不一的粉色爱心气泡与闪光点。一只眼睛俏皮眨动，另一只眼睛亮晶晶；脸颊泛起明显的害羞红晕。整体氛围甜蜜温馨，适合表达喜爱与感谢。</p>
+        <div class="char-specs">
+          <div class="spec-row"><span class="spec-label">服装款式</span><span class="spec-val">经典抹茶绿针织毛衣</span></div>
+          <div class="spec-row"><span class="spec-label">配色方案</span><span class="spec-val">抹茶绿 #7CB388 / 爱心粉 #E8A598 / 闪金 #D4B896</span></div>
+          <div class="spec-row"><span class="spec-label">动作姿态</span><span class="spec-val">正面站立，双手胸前比心，身体微倾</span></div>
+          <div class="spec-row"><span class="spec-label">场景氛围</span><span class="spec-val">情人节、感恩节、粉丝互动、表白墙、感谢页面</span></div>
+          <div class="spec-row"><span class="spec-label">表情细节</span><span class="spec-val">单眼眨眼 + 星星眼，重度脸红，甜羞微笑</span></div>
+        </div>
+        <div class="scenes">
+          <b style="font-size:12px;color:var(--mg-dark)">适用场景：</b>
+          <span class="scene-pill">社交表情包</span><span class="scene-pill">感恩节庆</span><span class="scene-pill">粉丝运营</span><span class="scene-pill">情侣周边</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end char-grid -->
+</div>
+
+<!-- ==================== SECTION 3: 表情矩阵 ==================== -->
+<div class="section">
+  <h2 class="section-title">表情扩展矩阵</h2>
+  <p class="section-desc">除上述 12 个造型自带表情外，以下表情可作为独立模块叠加到任意基础造型上，形成更多组合变体。</p>
+
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th style="width:100px">表情名称</th>
+        <th style="width:120px">情绪分类</th>
+        <th>面部特征描述</th>
+        <th style="width:200px">推荐搭配造型</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><b>温和微笑</b></td>
+        <td><span class="tag">正面·平静</span></td>
+        <td>嘴角上扬 15°，眼睑放松，脸颊微红。基准表情，所有造型的默认态。</td>
+        <td>#01 古风 / #03 商务 / #07 日常 / #10 冥想</td>
+      </tr>
+      <tr>
+        <td><b>惊讶张嘴</b></td>
+        <td><span class="tag gold">反应·强烈</span></td>
+        <td>双眼圆睁（瞳孔放大），眉毛高高扬起呈弧形，嘴巴张开呈 O 型，下巴微收。</td>
+        <td>#06 科幻 / #09 跳跃 / 新品发布场景</td>
+      </tr>
+      <tr>
+        <td><b>俏皮眨眼</b></td>
+        <td><span class="tag coral">互动·亲昵</span></td>
+        <td>单眼闭合呈弧线（wink），另一只眼明亮有神，嘴角一侧上扬歪笑，可能伴舌头微吐。</td>
+        <td>#02 街头 / #12 比心 / 表情包系列</td>
+      </tr>
+      <tr>
+        <td><b>严肃专注</b></td>
+        <td><span class="tag blue">中性·认真</span></td>
+        <td>嘴唇紧抿成直线或微向下，眉头轻微聚拢（川字纹极浅），目光锐利直视前方，无多余肌肉动作。</td>
+        <td>#03 商务 / #04 运动 / #08 冲刺 / 专业场景</td>
+      </tr>
+      <tr>
+        <td><b>委屈嘟嘴</b></td>
+        <td><span class="tag purple">负面·可爱</span></td>
+        <td>嘴角明显下垂，嘴唇嘟起呈喇叭状，眉毛呈八字外撇，眼睛可能含泪光（闪闪的）。</td>
+        <td>求饶/撒娇表情包 / 优惠倒计时 / 错误提示</td>
+      </tr>
+      <tr>
+        <td><b>得意窃喜</b></td>
+        <td><span class="tag coral">正面·活泼</span></td>
+        <td>眯眼偷笑（眼睑下垂 60%），嘴角压不住地上翘到耳根，可能一手捂嘴。</td>
+        <td>#09 跳跃 / 中奖/成功 / 捡到便宜</td>
+      </tr>
+      <tr>
+        <td><b>困倦打哈欠</b></td>
+        <td><span class="tag">中性·生理</span></td>
+        <td>大嘴张开打哈欠（可见口腔内部），眼睛半闭含泪（困出的），一只手捂嘴。</td>
+        <td>早安/晚安问候 / 加班文化 / 周末模式</td>
+      </tr>
+      <tr>
+        <td><b>愤怒握拳</b></td>
+        <td><span class="tag">负面·激烈</span></td>
+        <td>眉毛倒八字并下压，眼睛瞪圆怒视，咬牙切齿露出齿缝，青筋（可爱版）冒在额头上。</td>
+        <td>抗议/维权（萌化版）/ 游戏失败 / 截止日期警告</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== SECTION 4: 照片转插画功能 ==================== -->
+<div class="section">
+  <h2 class="section-title">照片转绿老头插画功能</h2>
+  <p class="section-desc">允许用户上传真人照片，系统自动将其转换为绿老头风格的插画形象。保留原照人物的姿态、服装特征和构图，但全面替换为绿老头的视觉语言。</p>
+
+  <div class="feature-box">
+    <h3>功能交互流程</h3>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h4>上传照片</h4>
+          <p>支持 JPG/PNG/WebP 格式，建议分辨率 ≥512×512，人脸清晰正面或 3/4 侧面。拖拽或点击上传区域触发文件选择器。上传后显示裁剪框（支持人脸自动检测对齐）。</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h4>Ai 分析提取</h4>
+          <p>系统分析照片提取关键信息：<br>• <b>姿态骨骼</b>：身体朝向、肢体角度、重心位置<br>• <b>服装识别</b>：上衣类型/颜色、下装、配饰（帽子/眼镜/首饰）<br>• <b>场景元素</b>：背景类型、光线方向、主要道具<br>• <b>面部属性</b>：大致年龄感、表情类别</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h4>风格映射转换</h4>
+          <p>将提取的特征映射到绿老头 IP 体系：<br>• <b>面部</b> → 统一替换为绿老头标准面部（圆脸+眼镜+白发），仅保留<strong>表情类别</strong><br>• <b>发型</b> → 映射为绿老头银白卷发的变体（加帽子则保留帽子样式）<br>• <b>服装</b> → 保留服装<strong>类型和剪裁</strong>，颜色映射到抹茶绿色谱（同色相不同明度）<br>• <b>姿态</b> → 1:1 复刻骨骼角度，按 Q 版比例重绘<br>• <b>配饰</b> → 保留功能性配饰（如手表/背包），风格化为卡通版</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h4>生成预览</h4>
+          <p>AI 生成绿老头风格插画预览图（约 3-8 秒）。提供左右对比视图（原图 vs 转换结果）。用户可进行微调：<br>• 表情强度滑块（微笑程度 / 眼睛大小）<br>• 服装颜色微调（在抹茶绿色谱范围内）<br>• 配饰开关（保留/移除/替换为绿老头标准配件）<br>• 背景处理（保留原图背景 / 替换为纯色/渐变/场景模板）</p>
+        </div>
+      </div>
+      <div class="flow-line"></div>
+      <div class="flow-step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h4>导出分享</h4>
+          <p>支持导出格式：PNG（透明底/白底）、SVG（矢量）、GIF（如需动态效果）。一键分享到社交媒体或保存到个人「绿老头形象库」。生成的形象可设为用户在 App 内的专属 Avatar。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Technical Spec -->
+  <div class="feature-box" style="margin-top:24px;">
+    <h3>技术实现要点</h3>
+    <table class="matrix-table">
+      <thead>
+        <tr>
+          <th>模块</th>
+          <th>技术方案</th>
+          <th>说明</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><b>人脸检测</b></td>
+          <td>MediaPipe Face Detection / InsightFace</td>
+          <td>提取 468 个人脸关键点，获取姿态角度和表情参数</td>
+        </tr>
+        <tr>
+          <td><b>人体姿态</b></td>
+          <td>MediaPipe Pose / OpenPose</td>
+          <td>提取 33 个身体关键点，复刻全身骨骼姿态</td>
+        </tr>
+        <tr>
+          <td><b>服装分割</b></td>
+          <td>SAM (Segment Anything) + 服装分类 CLIP</td>
+          <td>分割服装区域并识别类别（T恤/西装/汉服等 20 类）</td>
+        </tr>
+        <tr>
+          <td><b>风格迁移</b></td>
+          <td>IP-Adapter / LoRA 微调的 SDXL 模型</td>
+          <td>基于绿老头 IP 形象训练的风格迁移模型，输入姿态图+服装描述→输出绿老头插画</td>
+        </tr>
+        <tr>
+          <td><b>色彩映射</b></td>
+          <td>自定义色彩查找表 (LUT)</td>
+          <td>将原图颜色按色相偏移量映射到抹茶绿色谱（保持明度和饱和度比例关系）</td>
+        </tr>
+        <tr>
+          <td><b>前端渲染</b></td>
+          <td>Canvas 2D / WebGL</td>
+          <td>实时预览微调结果，60fps 交互响应</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ==================== SECTION 5: 应用场景总览 ==================== -->
+<div class="section">
+  <h2 class="section-title">应用场景 × 造型映射矩阵</h2>
+  <p class="section-desc">快速查阅各业务场景推荐的绿老头造型编号。</p>
+
+  <table class="matrix-table">
+    <thead>
+      <tr>
+        <th>应用场景</th>
+        <th>推荐造型</th>
+        <th>备选造型</th>
+        <th>使用建议</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>App 默认 Avatar</td>
+        <td>#07 日常漫步</td>
+        <td>#01 古风 / #10 冥想</td>
+        <td>最通用、最亲切的默认形象</td>
+      </tr>
+      <tr>
+        <td>表情包系列</td>
+        <td>#02 街潮 / #12 比心</td>
+        <td>#09 跳跃 / #08 冲刺</td>
+        <td>结合表情矩阵可产出 50+ 表情变体</td>
+      </tr>
+      <tr>
+        <td>品牌宣传海报</td>
+        <td>#03 商务精英</td>
+        <td>#06 科幻 / #05 民族</td>
+        <td>根据行业调性选择对应风格</td>
+      </tr>
+      <tr>
+        <td>文创周边产品</td>
+        <td>#01 古风 / #05 民族</td>
+        <td>#12 比心 / #07 日常</td>
+        <td>手办/盲盒/帆布袋/笔记本封面</td>
+      </tr>
+      <tr>
+        <td>运动健康类</td>
+        <td>#04 晨跑 / #08 冲刺</td>
+        <td>#09 跳跃庆祝</td>
+        <td>健身 App / 马拉松 / 运动品牌联名</td>
+      </tr>
+      <tr>
+        <td>节日/节气</td>
+        <td>#01 古风（春节/中秋）</td>
+        <td>#12 比心（情人节）/#09 跳跃（新年）</td>
+        <td>配合传统节日推出限定皮肤</td>
+      </tr>
+      <tr>
+        <td>教育/知识付费</td>
+        <td>#03 商务 / #10 冥想</td>
+        <td>#01 古风（国学）</td>
+        <td>传递专业、可信、沉稳的品牌气质</td>
+      </tr>
+      <tr>
+        <td>科技/互联网</td>
+        <td>#06 科幻未来</td>
+        <td>#02 街潮 / #03 商务</td>
+        <td>创新感 + 可爱感的平衡</td>
+      </tr>
+      <tr>
+        <td>欢迎/引导流程</td>
+        <td>#11 挥手致意</td>
+        <td>#07 日常 / #12 比心</td>
+        <td>新用户注册、Onboarding、活动签到</td>
+      </tr>
+      <tr>
+        <td>照片转插画功能</td>
+        <td>全部 12 款均可作为风格目标</td>
+        <td>—</td>
+        <td>用户可选择转换为目标造型风格</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<div class="footer">
+  <p>绿老头 IP Character Design System &copy; 2026 | 共 12 款基础造型 + 8 种扩展表情 + 照片转插画功能</p>
+  <p style="margin-top:8px;font-size:12px;">本方案遵循 ardot 抹茶绿马卡龙设计语言 | 所有造型保持统一视觉基因以确保品牌辨识度</p>
+</div>
+
+</body>
+</html>
